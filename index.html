@@ -167,6 +167,48 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .alu-partes .sep{margin:0 5px;opacity:.6}
 .alu-partes .mal,.alu-partes .mal b{color:#C62828}
 .alu-partes .pend,.alu-partes .pend b{color:#9E9E9E}
+/* Pestañas del módulo: Alumnos · Cuaderno · Evaluar */
+.mod-tabs:empty{display:none}
+.mod-tabs{display:flex;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:5px;gap:4px}
+.mod-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:none;border-radius:12px;background:none;color:var(--muted);font-size:15px;font-weight:600;cursor:pointer}
+.mod-tabs button.on{background:var(--navy);color:#fff}
+/* Resumen de la clase en píldoras */
+.mod-resumen:empty{display:none}
+.mod-resumen{display:flex;flex-wrap:wrap;gap:5px}
+.mod-pildora{font-size:13px;font-weight:700;padding:7px 9px;border-radius:10px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.mod-pildora.activa{border-color:currentColor}
+.mod-pildora.apagada{opacity:.45}
+.mod-pildora.quitar{background:none;color:var(--muted);border-color:var(--border)}
+.mod-pildora.ok{background:#E8F5E9;color:#2E7D32}
+.mod-pildora.prov{background:#FFF8E1;color:#B26A00}
+.mod-pildora.mal{background:#FFEBEE;color:#C62828}
+.mod-pildora.pend{background:#F1F1F5;color:#616161}
+/* Fila simplificada: nombre, una línea de estado y la nota */
+.alu-fila.simple{padding-top:12px;padding-bottom:12px}
+.alu-estado{font-size:13.5px;font-weight:600;margin-top:2px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.alu-estado.ok{color:#2E7D32}
+.alu-estado.prov{color:#B26A00}
+.alu-estado.mal{color:#C62828}
+.alu-estado.pend{color:#9E9E9E;font-weight:500}
+/* Cuaderno en cuadrícula: la columna del nombre queda fija al deslizar de lado */
+.cu-scroll{overflow-x:auto;background:var(--card);border-radius:16px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+.cu-tabla{border-collapse:separate;border-spacing:0;font-size:13px}
+.cu-tabla th,.cu-tabla td{padding:0;text-align:center;border-bottom:1px solid #EEE}
+.cu-tabla tr:last-child th,.cu-tabla tr:last-child td{border-bottom:none}
+.cu-tabla thead th{height:38px;min-width:40px;font-weight:700;color:var(--muted);font-size:12px}
+.cu-tabla .cu-nombre{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:0 10px 0 14px;font-weight:700;color:var(--text);white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis;box-shadow:1px 0 0 #EEE;cursor:pointer}
+.cu-tabla thead .cu-nombre{color:var(--muted);font-size:12px}
+.cu-tabla .cu-sep-ini{border-left:2px solid #E0E0E0}
+.cu-cel{display:block;width:34px;height:34px;margin:4px 3px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.cu-cel.ok{background:#E8F5E9;color:#2E7D32}
+.cu-cel.mal{background:#FFEBEE;color:#C62828}
+.cu-cel.vacia{background:#F5F5F7;color:#BDBDBD}
+.cu-cel.cu-nota{width:40px}
+.cu-cel.cu-nota.prov{background:#FFF8E1;color:#B26A00;outline:2px dashed #E65100;outline-offset:-2px}
+.cu-cel.cu-nota.pend{background:#F5F5F7;color:#9E9E9E}
+.cu-ayuda{font-size:12px;color:var(--muted);text-align:center;padding:2px 8px}
+.cu-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);padding:0 4px}
+.cu-leyenda b{color:var(--text)}
 /* Prácticas entregadas: texto y barra de progreso bajo P · A · T */
 .alu-entregas{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px}
 .alu-chip{font-size:11.5px;line-height:1;padding:4px 7px;border-radius:8px;background:#F1F1F5;color:var(--muted);white-space:nowrap}
@@ -185,9 +227,19 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .alu-nota-aviso{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#E65100;color:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1}
 .alu-nota.pend{background:#F5F5F5;color:#9E9E9E}
 /* Barra de la evaluación en curso, encima de la lista de alumnos */
-.eval-barra{padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
-.eval-fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.eval-estado{font-size:var(--fs-sm);color:var(--text);display:flex;align-items:center;gap:7px}
+/* Evaluación en curso: una línea discreta, sin tarjeta */
+.eval-barra{display:flex;align-items:center;gap:8px;padding:0 4px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.eval-estado{flex:1;min-width:0}
+.eval-enlace{border:none;background:none;color:var(--navy);font-weight:700;font-size:14px;padding:6px 4px;cursor:pointer;white-space:nowrap}
+.eval-enlace.suave{color:var(--muted);font-weight:600;font-size:13px}
+/* Pestañas del módulo fijas abajo */
+.mod-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:900;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(0,0,0,.06);padding:4px 6px calc(4px + var(--safe-bottom));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mod-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;color:#757575;font-size:12.5px;font-weight:600;padding:6px 0 4px;cursor:pointer;border-radius:12px;font-family:inherit}
+.mod-nav button svg{width:26px;height:26px}
+.mod-nav button.on{color:var(--navy)}
+.mod-nav button.on svg{background:color-mix(in srgb,var(--navy) 14%,transparent);border-radius:14px;padding:3px 14px;box-sizing:content-box}
+body.con-nav .screen{padding-bottom:110px}
+body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pestañas */
 .eval-punto{width:9px;height:9px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.2);flex-shrink:0}
 .eval-cerrar{border:1.5px solid var(--navy);background:none;color:var(--navy);font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .eval-cerradas{font-size:12.5px;color:var(--muted)}
@@ -655,6 +707,8 @@ try {
 <div id="app">
   <!-- Botón flotante de volver, abajo a la derecha: la zona más cómoda para el pulgar (la flecha de arriba queda lejos) -->
   <button id="backFab" class="back-fab" style="display:none" onclick="goBack()" title="Volver" aria-label="Volver a la pantalla anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <!-- Pestañas del módulo, fijas abajo (Alumnos · Cuaderno · Evaluar): solo en la pantalla del módulo y en la de evaluar -->
+  <nav id="modNav" class="mod-nav" style="display:none" aria-label="Vistas del módulo"></nav>
   <div class="topbar" id="topbar">
     <div class="topbar-title">
       <nav class="topbar-ruta" id="topbarRuta" aria-label="Dónde estás" style="display:none"></nav>
@@ -682,11 +736,12 @@ try {
   <!-- S3: ALUMNOS -->
   <div class="screen" id="screen-alumnos">
     <div class="card primeros-pasos" id="primeros-pasos" style="display:none"></div>
-    <button class="btn-principal" id="btn-clase-practica" onclick="openClasePractica()" style="display:none">📋 Evaluar a toda la clase</button>
-    <div class="card eval-barra" id="eval-barra" style="display:none"></div>
+    <div class="eval-barra" id="eval-barra" style="display:none"></div>
+    <div class="mod-resumen" id="mod-resumen"></div>
     <div class="section-label" id="alumnos-label">Alumnos</div>
     <div class="alu-lista" id="alumnosList"></div>
-    <button class="add-act-btn" onclick="openAddAlumno()">＋ Añadir alumno</button>
+    <div class="cuaderno" id="cuaderno" style="display:none"></div>
+    <button class="add-act-btn" id="btn-add-alumno" onclick="openAddAlumno()">＋ Añadir alumno</button>
     <button class="add-act-btn" id="btn-resumen" onclick="openResumen()" style="margin-top:4px">📊 Ver resumen de clase</button>
   </div>
 
@@ -2642,6 +2697,7 @@ function showScreen(id,title,sub,showConf=false) {
   document.getElementById('pdfBtn').style.display=id==='screen-alumno'?'flex':'none';
   document.getElementById('settingsBtn').style.display=isHome?'flex':'none';
   document.getElementById('infoBtn').style.display=isHome?'flex':'none';
+  pintarNavModulo(); // pestañas fijas abajo, solo en el módulo y en evaluar
 }
 // Pantallas que están dentro de una clase (llevan su color y la ruta)
 const PANTALLAS_CLASE = ['screen-modulos', 'screen-alumnos', 'screen-alumno', 'screen-config', 'screen-clase-practica', 'screen-resumen'];
@@ -2806,11 +2862,12 @@ function renderModulos() {
 // Subtítulo de la cabecera: clase, horas totales y semanales del módulo
 function subtituloModulo() {
   const m = getModulo();
-  // La clase ya va en la ruta de arriba: aquí solo las horas del módulo
-  return m?.horas ? `${m.horas} h · ${m.horasSem} h/sem` : '';
+  // La clase ya va en la ruta de arriba y las horas no se usan a diario (están en la lista de módulos): sin subtítulo
+  return '';
 }
 function selectModulo(id) {
-  S.moduloId=id; renderAlumnos();
+  // Al entrar en un módulo se empieza siempre por la lista de alumnos y sin filtro
+  S.moduloId=id; S._vistaModulo='lista'; S._filtroEstado=null; renderAlumnos();
   navigate('screen-alumnos',getModulo().nombre,subtituloModulo(),true);
 }
 function openConfig() {
@@ -3430,15 +3487,12 @@ function renderEvalBarra(alus) {
   const enCurso = evaluacionEnCurso();
   const cerradas = cierresDe();
   barra.style.display = '';
-  barra.innerHTML = `
-    <div class="eval-fila">
-      <div class="eval-estado">${enCurso
-        ? `<span class="eval-punto"></span><b>${enCurso}</b> · en curso`
-        : `<b>✓ Evaluación final cerrada</b>`}</div>
-      ${enCurso ? `<button class="eval-cerrar" onclick="cerrarEvaluacion()">Cerrar ${abreviaEval(enCurso)}</button>` : ''}
-    </div>
-    ${cerradas.length ? `<div class="eval-cerradas">Cerradas: ${cerradas.map(c => `${abreviaEval(c.nombre)} (${fechaCorta(c.fecha)})`).join(' · ')}
-      · <button class="eval-reabrir" onclick="reabrirEvaluacion()">Reabrir ${abreviaEval(cerradas[cerradas.length - 1].nombre)}</button></div>` : ''}`;
+  // Una sola línea discreta: cerrar una evaluación se hace pocas veces al año
+  const ultima = cerradas[cerradas.length - 1];
+  barra.innerHTML = `<span class="eval-punto"></span>
+    <span class="eval-estado">${enCurso ? `${enCurso} en curso` : '✓ Evaluación final cerrada'}</span>
+    ${enCurso ? `<button class="eval-enlace" onclick="cerrarEvaluacion()">Cerrar ${abreviaEval(enCurso)}</button>` : ''}
+    ${ultima ? `<button class="eval-enlace suave" onclick="reabrirEvaluacion()" title="Cerradas: ${cerradas.map(c => `${abreviaEval(c.nombre)} (${fechaCorta(c.fecha)})`).join(', ')}">Reabrir ${abreviaEval(ultima.nombre)}</button>` : ''}`;
 }
 
 function renderAlumnos() {
@@ -3463,23 +3517,157 @@ function renderAlumnos() {
   } else {
     pasos.style.display = 'none';
   }
-  // La evaluación de toda la clase es lo más usado: arriba, en cuanto hay alumnos (prácticas y exámenes)
-  document.getElementById('btn-clase-practica').style.display = alus.length ? '' : 'none';
+  // Vista: Alumnos (lista, la de siempre al entrar) o Cuaderno. Las pestañas van fijas abajo (pintarNavModulo).
+  const vista = alus.length ? (S._vistaModulo || 'lista') : 'lista';
+  pintarNavModulo();
   document.getElementById('btn-resumen').style.display = alus.length ? '' : 'none';
 
-  document.getElementById('alumnosList').innerHTML = alus.map(filaAlumnoHTML).join('');
+  // Píldoras de resumen que además filtran: al tocar "2 pendientes" se ven solo esos (otra vez, todos)
+  const estadoDe = new Map(alus.map(a => [a.id, estadoNota(evalModulo(`${a.id}_${S.moduloId}`))]));
+  const cuenta = e => alus.filter(a => estadoDe.get(a.id) === e).length;
+  if (S._filtroEstado && !cuenta(S._filtroEstado)) S._filtroEstado = null; // el filtro ya no tiene a nadie
+  const filtro = S._filtroEstado;
+  const pildora = (e, n, txt) => n ? `<button type="button" class="mod-pildora ${e} ${filtro === e ? 'activa' : filtro ? 'apagada' : ''}"
+      onclick="filtrarEstado('${e}')" aria-pressed="${filtro === e}">${n} ${txt}</button>` : '';
+  document.getElementById('mod-resumen').innerHTML = alus.length ? pildora('ok', cuenta('ok'), cuenta('ok') === 1 ? 'aprueba' : 'aprueban')
+    + pildora('prov', cuenta('prov'), cuenta('prov') === 1 ? 'pendiente' : 'pendientes')
+    + pildora('mal', cuenta('mal'), cuenta('mal') === 1 ? 'suspende' : 'suspenden')
+    + pildora('pend', cuenta('pend'), 'sin notas')
+    + (filtro ? `<button type="button" class="mod-pildora quitar" onclick="filtrarEstado(null)">Ver todos ✕</button>` : '') : '';
+  const visibles = filtro ? alus.filter(a => estadoDe.get(a.id) === filtro) : alus;
 
-  // Leyenda de colores al final
-  if (alus.length) {
-    document.getElementById('alumnosList').innerHTML += `
-    <div class="alu-legend">
-      <span><span class="legend-dot" style="background:#2E7D32"></span>Aprobado</span>
-      <span><span class="legend-dot" style="background:#B26A00"></span>Pendiente: le falta algo (no aprueba)</span>
-      <span><span class="legend-dot" style="background:#C62828"></span>Suspenso</span>
-      <span><span class="legend-dot" style="background:#BDBDBD"></span>Sin notas</span>
-    </div>`;
+  const lista = document.getElementById('alumnosList'), cuaderno = document.getElementById('cuaderno');
+  aluLabel.style.display = 'none'; // las píldoras ya dicen cuántos hay
+  lista.style.display = alus.length && vista === 'lista' ? '' : 'none';
+  cuaderno.style.display = vista === 'cuaderno' ? '' : 'none';
+  document.getElementById('btn-add-alumno').style.display = vista === 'lista' && !filtro ? '' : 'none';
+  if (vista === 'cuaderno') { cuaderno.innerHTML = cuadernoHTML(visibles); return; }
+  lista.innerHTML = visibles.map(filaAlumnoSimpleHTML).join('');
+}
+function filtrarEstado(e) {
+  S._filtroEstado = S._filtroEstado === e ? null : e;
+  renderAlumnos();
+}
+
+// Pestañas del módulo, fijas abajo: Alumnos · Cuaderno · Evaluar (esta abre la pantalla de evaluar a toda la clase)
+const ICONOS_NAV = {
+  lista: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>',
+  cuaderno: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/></svg>',
+  evaluar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>',
+};
+function pintarNavModulo() {
+  const nav = document.getElementById('modNav');
+  const enModulo = document.getElementById('screen-alumnos').classList.contains('active');
+  const enEvaluar = document.getElementById('screen-clase-practica').classList.contains('active');
+  const visible = (enModulo || enEvaluar) && alumnosClase().length > 0;
+  nav.style.display = visible ? '' : 'none';
+  document.body.classList.toggle('con-nav', visible);
+  if (!visible) return;
+  // Con las pestañas abajo sobra el botón flotante de volver (queda la ruta de arriba y el atrás del móvil)
+  document.getElementById('backFab').style.display = 'none';
+  const activa = enEvaluar ? 'evaluar' : (S._vistaModulo || 'lista');
+  const tab = (id, txt) => `<button type="button" class="${activa === id ? 'on' : ''}" onclick="cambiarVistaModulo('${id}')" aria-current="${activa === id}">${ICONOS_NAV[id]}<span>${txt}</span></button>`;
+  nav.innerHTML = tab('lista', 'Alumnos') + tab('cuaderno', 'Cuaderno') + tab('evaluar', 'Evaluar');
+}
+function cambiarVistaModulo(v) {
+  const enEvaluar = document.getElementById('screen-clase-practica').classList.contains('active');
+  if (v === 'evaluar') {
+    if (!enEvaluar) openClasePractica();
+    else { S._cpIdx = null; S._cpExamen = null; S._cpObs = false; renderClasePractica(); } // vuelve al menú de evaluar
+    pintarNavModulo(); window.scrollTo(0, 0); return;
   }
-  document.getElementById('alumnosList').style.display = alus.length ? '' : 'none';
+  S._vistaModulo = v;
+  if (enEvaluar) goBack(); else renderAlumnos();
+  window.scrollTo(0, 0);
+}
+
+// Fila de la lista: nombre (apellidos primero, como el orden), una línea con lo que importa y la nota
+function filaAlumnoSimpleHTML(a) {
+  const ev = evalModulo(`${a.id}_${S.moduloId}`);
+  const est = estadoNota(ev);
+  const photo = S.stuPhotos[a.id];
+  // Con más de 2 RA suspensos se resume ("5 RA"), como en la ficha
+  const rasMal = ev.motivos.filter(m => m.startsWith('RA'));
+  const motivos = [...(rasMal.length > 2 ? [`${rasMal.length} RA`] : rasMal), ...ev.motivos.filter(m => !m.startsWith('RA'))];
+  const estado = est === 'pend' ? 'Sin notas todavía'
+    : est === 'mal' ? `No supera: ${motivos.join(', ')}`
+    : est === 'prov' ? `Falta: ${ev.faltan.join(', ')}`
+    : 'Todo al día';
+  // Tendencia respecto a la última evaluación cerrada
+  const cierre = ultimoCierreAlumno(a.id);
+  const tend = !cierre || cierre.nota === null || ev.nota === null ? ''
+    : ev.nota > cierre.nota ? '↑' : ev.nota < cierre.nota ? '↓' : '=';
+  return `<div class="alu-fila simple" onclick="selectAlumno('${a.id}')">
+    <div class="alu-avatar">${photo ? `<img src="${photo}" style="width:100%;height:100%;object-fit:cover">` : ICONO_ESTUDIANTE}</div>
+    <div class="alu-cuerpo">
+      <h3>${escHTML(a.apellidos)}${a.apellidos ? ', ' : ''}${escHTML(a.nombre)}</h3>
+      <div class="alu-estado ${est}">${escHTML(estado)}</div>
+    </div>
+    <div class="alu-nota ${est}" title="${cierre ? `Nota cerrada en la ${cierre.nombre.toLowerCase()}: ${cierre.nota ?? '—'}` : ''}">${ev.nota === null ? '—' : ev.nota}${tend && cierre ? `<small>${tend} ${abreviaEval(cierre.nombre)} ${cierre.nota}</small>` : ''}</div>
+  </div>`;
+}
+
+// Cuaderno: un alumno por fila; una columna por práctica, examen de clase y observación del trimestre, y la nota.
+// Cada casilla lleva su nota y su color; al tocarla se abre ese alumno en esa práctica, examen u observación.
+function cuadernoHTML(alus) {
+  const defs = S.configActs[S.moduloId] || [];
+  const nombresDef = defs.map(d => d.nombre);
+  // Prácticas extra de algún alumno (no definidas en el módulo), al final de las prácticas
+  const extras = [...new Set(alus.flatMap(a => (S.actividades[`${a.id}_${S.moduloId}`] || []).map(x => x.nombre)
+    .filter(n => !nombresDef.includes(n))))];
+  const practicas = [...nombresDef, ...extras];
+  S._cuPracticas = practicas; // las casillas pasan la posición (no el nombre, que podría llevar comillas)
+  const examenes = examenesModulo();
+  const conObs = alus.some(a => evalModulo(`${a.id}_${S.moduloId}`).partes.a);
+  const evalCurso = evaluacionEnCurso();
+  const casilla = (cls, txt, onclick, titulo) => `<td><button type="button" class="cu-cel ${cls}" onclick="${onclick}" title="${escHTML(titulo)}">${txt}</button></td>`;
+  const clsNota = v => v === null ? 'vacia' : v >= 5 ? 'ok' : 'mal';
+  const fmt = v => v === null ? '·' : fmtParte(v);
+  const cab = [
+    ...practicas.map((n, i) => `<th title="${escHTML(n)}">P${i + 1}</th>`),
+    ...examenes.map((ex, i) => `<th class="cu-sep-${i === 0 ? 'ini' : ''}" title="${escHTML(ex.nombre || 'Examen ' + (i + 1))}">E${i + 1}</th>`),
+    conObs && evalCurso ? `<th class="cu-sep-ini" title="Observaciones en la ${evalCurso.toLowerCase()}">Obs</th>` : '',
+    `<th class="cu-sep-ini">Nota</th>`,
+  ].join('');
+  const filas = alus.map(a => {
+    const key = `${a.id}_${S.moduloId}`;
+    const acts = S.actividades[key] || [];
+    const ev = evalModulo(key);
+    const nombre = `${escHTML(a.apellidos || a.nombre)}`;
+    const celP = practicas.map((n, pi) => {
+      const ai = acts.findIndex(x => x.nombre === n);
+      const v = ai >= 0 ? actScore(acts[ai]) : null;
+      return casilla(clsNota(v), fmt(v), `cuadernoAbrir('${a.id}','rubrica',${pi})`, `${a.nombre}: ${n}${v === null ? ' (sin nota)' : ' · ' + v}`);
+    }).join('');
+    const celE = examenes.map(ex => {
+      const v = esNota(ex.notas[a.id]) ? ex.notas[a.id] : null;
+      return casilla(clsNota(v), fmt(v), `cuadernoAbrir('${a.id}','escrita')`, `${a.nombre}: ${ex.nombre || 'examen'}${v === null ? ' (sin nota)' : ' · ' + v}`);
+    }).join('');
+    const nObs = pendientesAlumno(key).obs.n;
+    const celO = conObs && evalCurso && ev.partes.a ? casilla(nObs ? 'ok' : 'mal', nObs, `cuadernoAbrir('${a.id}','observacion')`, `${a.nombre}: ${nObs} observación(es) en la ${evalCurso.toLowerCase()}`)
+      : conObs && evalCurso ? '<td></td>' : '';
+    const est = estadoNota(ev);
+    return `<tr><th class="cu-nombre" onclick="selectAlumno('${a.id}')" title="${escHTML(a.nombre + ' ' + a.apellidos)}">${nombre}</th>${celP}${celE}${celO}
+      <td><button type="button" class="cu-cel cu-nota ${est}" onclick="selectAlumno('${a.id}')" title="Nota del módulo">${ev.nota === null ? '—' : ev.nota}</button></td></tr>`;
+  }).join('');
+  const leyenda = [
+    ...practicas.map((n, i) => `<span><b>P${i + 1}</b> ${escHTML(n.replace(/^Práctica\s*\d+\s*[·.:-]?\s*/i, '') || n)}</span>`),
+    ...examenes.map((ex, i) => `<span><b>E${i + 1}</b> ${escHTML(ex.nombre || 'Examen')}</span>`),
+    conObs && evalCurso ? `<span><b>Obs</b> observaciones en la ${evalCurso.toLowerCase()} (hace falta al menos una)</span>` : '',
+  ].join('');
+  return `<div class="cu-scroll"><table class="cu-tabla"><thead><tr><th class="cu-nombre">Alumno</th>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
+    <div class="cu-ayuda">Toca una casilla para evaluarla · desliza de lado para ver más · el punto (·) es que falta</div>
+    <div class="cu-leyenda">${leyenda}</div>`;
+}
+// Abre a un alumno desde el cuaderno en la pestaña de esa casilla (y, si es una práctica empezada, con ella abierta)
+function cuadernoAbrir(aluId, tab, pi) {
+  const practica = pi === undefined ? null : (S._cuPracticas || [])[pi];
+  selectAlumno(aluId);
+  switchTab(tab);
+  if (tab === 'rubrica' && practica) {
+    const ai = (S.actividades[akey()] || []).findIndex(x => x.nombre === practica);
+    if (ai >= 0) { S.openActIdx = null; toggleAct(ai); }
+  }
 }
 function selectAlumno(id) {
   S.alumnoId=id;
