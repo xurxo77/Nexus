@@ -67,7 +67,7 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .topbar-title{flex:1;min-width:0}
 /* Sin flecha de volver (se vuelve con el gesto o el botón flotante): el título ocupa todo el ancho y puede usar dos líneas */
 /* Jerarquía: el título de la pantalla es lo más grande (26 px, negrita); nombres de la lista 16 px seminegrita; detalles 12-14 px */
-.topbar-title h1{font-size:26px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:-.01em;line-height:1.12}
+.topbar-title h1{font-size:30px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:-.01em;line-height:1.12}
 .topbar-title p{font-size:12px;opacity:.75;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 /* Ruta (Inicio › clase › módulo): cada parte lleva a su pantalla; la última se recorta si no cabe */
 .topbar-ruta{display:flex;align-items:center;gap:2px;font-size:12.5px;margin:-4px 0 3px -6px;min-width:0;white-space:nowrap}
@@ -185,7 +185,14 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .mod-pildora.mal{background:#FFEBEE;color:#C62828}
 .mod-pildora.pend{background:#F1F1F5;color:#616161}
 /* Fila simplificada: nombre, una línea de estado y la nota */
-.alu-fila.simple{padding-top:12px;padding-bottom:12px}
+.alu-fila.simple{padding-top:12px;padding-bottom:12px;border-left:5px solid transparent}
+/* Franja a la izquierda con el estado: verde aprueba, naranja pendiente, rojo suspende, gris sin notas */
+.alu-fila.simple.est-ok{border-left-color:#43A047}
+.alu-fila.simple.est-prov{border-left-color:#FB8C00}
+.alu-fila.simple.est-mal{border-left-color:#E53935}
+.alu-fila.simple.est-pend{border-left-color:#E0E0E0}
+.alu-fila.simple .alu-avatar{width:44px;height:44px}
+.alu-fila.simple .alu-avatar span{font-size:16px;font-weight:700;color:inherit;letter-spacing:.03em}
 .alu-estado{font-size:13.5px;font-weight:600;margin-top:2px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .alu-estado.ok{color:#2E7D32}
 .alu-estado.prov{color:#B26A00}
@@ -198,9 +205,9 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .cu-tabla tr:last-child th,.cu-tabla tr:last-child td{border-bottom:none}
 .cu-tabla thead th{height:38px;min-width:40px;font-weight:700;color:var(--muted);font-size:12px}
 .cu-tabla .cu-nombre{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:4px 10px 4px 14px;color:var(--text);max-width:128px;box-shadow:1px 0 0 #EEE;cursor:pointer;line-height:1.2}
-.cu-ape,.cu-nom{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cu-ape{font-weight:700;font-size:13px}
-.cu-nom{font-weight:500;font-size:12.5px;color:var(--muted)}
+.cu-n1,.cu-n2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-n1{font-weight:700;font-size:13.5px}
+.cu-n2{font-weight:500;font-size:12px;color:var(--muted)}
 .cu-tabla thead .cu-nombre{color:var(--muted);font-size:12px}
 .cu-tabla .cu-sep-ini{border-left:2px solid #E0E0E0}
 .cu-cel{display:block;width:34px;height:34px;margin:4px 3px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
@@ -669,7 +676,7 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
   .clase-badge{width:40px;height:52px}
   .clase-banner-info h2{font-size:27px}
   .nota-big{font-size:76px}
-  .topbar-title h1{font-size:23px} /* en móvil estrecho algo menos, pero sigue siendo lo más grande de la pantalla */
+  .topbar-title h1{font-size:27px} /* en móvil estrecho algo menos, pero sigue siendo lo más grande de la pantalla */
   .topbar-title p{font-size:11.5px}
 }
 </style>
@@ -3585,7 +3592,18 @@ function cambiarVistaModulo(v) {
   window.scrollTo(0, 0);
 }
 
-// Fila de la lista: nombre (apellidos primero, como el orden), una línea con lo que importa y la nota
+// Iniciales y color propio de cada alumno (siempre el mismo), para distinguir las tarjetas de un vistazo
+const COLORES_AVATAR = [['#E3F2FD','#1565C0'],['#FCE4EC','#AD1457'],['#E8F5E9','#2E7D32'],['#FFF3E0','#E65100'],
+  ['#EDE7F6','#5E35B1'],['#E0F7FA','#00838F'],['#FFFDE7','#9E7C00'],['#EFEBE9','#5D4037'],['#F3E5F5','#8E24AA'],['#E0F2F1','#00695C']];
+function iniciales(a) {
+  return escHTML((((a.nombre || '').trim()[0] || '') + ((a.apellidos || '').trim()[0] || '')).toUpperCase()) || '?';
+}
+function avatarColor(a) {
+  let h = 0; for (const ch of `${a.nombre}${a.apellidos}`) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const [fondo, letra] = COLORES_AVATAR[h % COLORES_AVATAR.length];
+  return `background:${fondo};color:${letra}`;
+}
+// Fila de la lista: nombre y apellidos (ordenados por apellido), una línea con lo que importa y la nota
 function filaAlumnoSimpleHTML(a) {
   const ev = evalModulo(`${a.id}_${S.moduloId}`);
   const est = estadoNota(ev);
@@ -3601,10 +3619,10 @@ function filaAlumnoSimpleHTML(a) {
   const cierre = ultimoCierreAlumno(a.id);
   const tend = !cierre || cierre.nota === null || ev.nota === null ? ''
     : ev.nota > cierre.nota ? '↑' : ev.nota < cierre.nota ? '↓' : '=';
-  return `<div class="alu-fila simple" onclick="selectAlumno('${a.id}')">
-    <div class="alu-avatar">${photo ? `<img src="${photo}" style="width:100%;height:100%;object-fit:cover">` : ICONO_ESTUDIANTE}</div>
+  return `<div class="alu-fila simple est-${est}" onclick="selectAlumno('${a.id}')">
+    <div class="alu-avatar" style="${photo ? '' : avatarColor(a)}">${photo ? `<img src="${photo}" style="width:100%;height:100%;object-fit:cover">` : `<span>${iniciales(a)}</span>`}</div>
     <div class="alu-cuerpo">
-      <h3>${escHTML(a.apellidos)}${a.apellidos ? ', ' : ''}${escHTML(a.nombre)}</h3>
+      <h3>${escHTML(a.nombre)} ${escHTML(a.apellidos || '')}</h3>
       <div class="alu-estado ${est}">${escHTML(estado)}</div>
     </div>
     <div class="alu-nota ${est}" title="${cierre ? `Nota cerrada en la ${cierre.nombre.toLowerCase()}: ${cierre.nota ?? '—'}` : ''}">${ev.nota === null ? '—' : ev.nota}${tend && cierre ? `<small>${tend} ${abreviaEval(cierre.nombre)} ${cierre.nota}</small>` : ''}</div>
@@ -3637,10 +3655,8 @@ function cuadernoHTML(alus) {
     const key = `${a.id}_${S.moduloId}`;
     const acts = S.actividades[key] || [];
     const ev = evalModulo(key);
-    // Apellidos (por los que se ordena) arriba y el nombre debajo, para saber quién es sin ensanchar la columna
-    const nombre = a.apellidos
-      ? `<span class="cu-ape">${escHTML(a.apellidos)}</span><span class="cu-nom">${escHTML(a.nombre)}</span>`
-      : `<span class="cu-ape">${escHTML(a.nombre)}</span>`;
+    // Nombre arriba y apellidos debajo (el orden sigue siendo por apellidos), sin ensanchar la columna
+    const nombre = `<span class="cu-n1">${escHTML(a.nombre)}</span>${a.apellidos ? `<span class="cu-n2">${escHTML(a.apellidos)}</span>` : ''}`;
     const celP = practicas.map((n, pi) => {
       const ai = acts.findIndex(x => x.nombre === n);
       const v = ai >= 0 ? actScore(acts[ai]) : null;
