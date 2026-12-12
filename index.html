@@ -1343,7 +1343,7 @@ try {
 <script>
 // Versión de la app: se muestra en ⓘ Información técnica y se guarda en las copias de seguridad.
 // Al publicar una versión nueva, cámbiala aquí y en CACHE_NAME de sw.js (mismo número).
-const APP_VERSION = 'v97';
+const APP_VERSION = 'v102';
 
 // ═══════════ DATA ═══════════
 const CLASES = [
@@ -6583,8 +6583,11 @@ if ('serviceWorker' in navigator) {
       { texto: 'Actualizar', fn: async () => { await persistState(); location.reload(); } });
   });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').then(reg => {
-      // La app instalada puede pasar días abierta: buscar versión nueva cada vez que vuelve a verse
+    // updateViaCache:'none' → el móvil pide siempre sw.js a la red, nunca a su caché HTTP
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      // Buscar versión nueva nada más abrir, a los 30 s (por si la red tardaba) y cada vez que la app vuelve a verse
+      reg.update().catch(() => {});
+      setTimeout(() => reg.update().catch(() => {}), 30000);
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') reg.update().catch(() => {});
       });
