@@ -3,7 +3,7 @@
 // Cachea la app para funcionamiento offline completo
 // ═══════════════════════════════════════════════════════════════
 
-const CACHE_NAME = 'nexus-v103';
+const CACHE_NAME = 'nexus-v108';
 const CORE_ASSETS = [
   './',
   './index.html',

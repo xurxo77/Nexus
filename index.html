@@ -64,13 +64,19 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 
 /* ── Topbar ── */
 .topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;flex-shrink:0;min-height:68px}
+/* Iconos de línea de la interfaz (sustituyen a los emojis) */
+.ico-w{display:inline-flex;font-style:normal;vertical-align:-.16em;line-height:1}
+.ico{width:1.15em;height:1.15em;flex-shrink:0}
 .topbar-title{flex:1;min-width:0}
+/* Recuadro del icono del módulo: alto igual a una línea del título (1.12em) y pegado arriba de la línea, así queda centrado con el texto */
+.h1-icono{display:inline-flex;align-items:center;justify-content:center;width:1.12em;height:1.12em;border-radius:.32em;font-size:1em;line-height:1;vertical-align:top;margin-right:.3em;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.h1-icono>i{font-size:.62em;font-style:normal;line-height:1}
 /* Sin flecha de volver (se vuelve con el gesto o el botón flotante): el título ocupa todo el ancho y puede usar dos líneas */
 /* Jerarquía: el título de la pantalla es lo más grande (26 px, negrita); nombres de la lista 16 px seminegrita; detalles 12-14 px */
 .topbar-title h1{font-size:30px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;letter-spacing:-.01em;line-height:1.12}
-.topbar-title p{font-size:12px;opacity:.75;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.topbar-title p{font-size:13px;opacity:.75;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 /* Ruta (Inicio › clase › módulo): cada parte lleva a su pantalla; la última se recorta si no cabe */
-.topbar-ruta{display:flex;align-items:center;gap:2px;font-size:12.5px;margin:-4px 0 3px -6px;min-width:0;white-space:nowrap}
+.topbar-ruta{display:flex;align-items:center;gap:2px;font-size:13px;margin:-4px 0 3px -6px;min-width:0;white-space:nowrap}
 .topbar-ruta button{background:none;border:none;color:#fff;opacity:.85;font-size:inherit;font-weight:600;padding:5px 6px;border-radius:8px;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;max-width:60%}
 .topbar-ruta button:last-of-type{flex-shrink:1}
 .topbar-ruta button:hover,.topbar-ruta button:active{background:rgba(255,255,255,.18);opacity:1}
@@ -106,6 +112,24 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 
 /* ── Clase banners ── */
 /* Profundidad: brillo en la esquina superior izquierda, sombra del color de la clase (--sombra) y línea de luz arriba */
+/* Evaluar a toda la clase: plano de cada práctica y tira de fotos del alumnado */
+.cp-prac-item{align-items:flex-start;gap:14px;padding:14px 16px}
+.cp-prac-plano{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border);background:#fff;flex-shrink:0}
+.cp-prac-plano.vacio{display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--bg);color:var(--muted)}
+.cp-prac-item .item-arrow{align-self:center}
+.cp-prac-item .item-body h3{font-size:17px;font-weight:700}
+.cp-prac-item .item-body p{font-size:13px;margin-top:2px}
+.cp-tira{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.cp-tira img,.cp-tira span{width:32px;height:32px;border-radius:7px;flex-shrink:0;object-fit:cover}
+.cp-tira img.sin-nota{outline:2px dashed #FB8C00;outline-offset:-2px}
+.cp-tira span{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.cp-tira span.hecha{background:#E8F5E9;color:#2E7D32}
+.cp-tira span.falta{background:#F5F5F5;color:#9E9E9E;border:1.5px dashed #BDBDBD}
+.cp-mini{width:52px;height:52px;border-radius:10px;overflow:hidden;flex-shrink:0;padding:0;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted)}
+.cp-mini img{width:100%;height:100%;object-fit:cover}
+.cp-mini img.plano{opacity:.3;object-fit:contain}
+.cp-mini.sin-foto{border:1.5px dashed #BDBDBD}
+.cp-name-txt{flex:1;min-width:0}
 .clase-banner{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 24px -8px var(--sombra,rgba(0,0,0,.35)),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;transition:transform .12s,filter .12s;-webkit-tap-highlight-color:transparent}
 .clase-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
 .clase-banner:hover{transform:scale(1.01)}
@@ -120,8 +144,8 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .clase-fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .clase-datos{display:flex;gap:5px;align-items:center;font-size:13px;font-weight:600;color:rgba(255,255,255,.92);white-space:nowrap}
 .clase-datos svg{width:15px;height:15px}
-.clase-chip{font-size:12px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-family:"IBM Plex Mono",monospace}
-.clase-chip small{font-family:Outfit,system-ui,sans-serif;font-size:11px;font-weight:400;letter-spacing:0;opacity:.85;margin-left:6px}
+.clase-chip{font-size:13px;font-weight:700;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-family:"IBM Plex Mono",monospace}
+.clase-chip small{font-family:Outfit,system-ui,sans-serif;font-size:13px;font-weight:400;letter-spacing:0;opacity:.85;margin-left:6px}
 .clase-entrar{flex-shrink:0;background:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18);white-space:nowrap}
 /* Icono temático de la clase: solo el icono en blanco, sin recuadro, para que no compita con el nombre */
 .clase-badge{width:52px;height:68px;background:none;border:none;color:#fff!important;opacity:.5;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:none}
@@ -138,13 +162,13 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .stu-avatar img{width:100%;height:100%;object-fit:cover}
 .stu-avatar-edit{position:absolute;bottom:0;right:0;width:20px;height:20px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;border:2px solid #fff}
 .stu-info{flex:1;min-width:0}
-.stu-info-tit{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.stu-info-tit{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .stu-nota{width:64px;height:64px;font-size:30px;border-radius:16px}
 .stu-info h2{font-size:var(--fs-lg);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stu-info p{font-size:var(--fs-sm);opacity:.78;margin-top:4px}
 .stu-scores{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .score-pill{background:var(--bg);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace}
-.score-pill .label{opacity:.72;font-size:11px;font-weight:700;letter-spacing:.05em}
+.score-pill .label{opacity:.72;font-size:13px;font-weight:700;letter-spacing:.05em}
 .score-pill .val{font-weight:700;font-size:15px;color:var(--text)}
 .score-pill.global{background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.45)}
 /* Lista de alumnos: acción principal y primeros pasos */
@@ -203,12 +227,12 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .cu-tabla{border-collapse:separate;border-spacing:0;font-size:13px}
 .cu-tabla th,.cu-tabla td{padding:0;text-align:center;border-bottom:1px solid #EEE}
 .cu-tabla tr:last-child th,.cu-tabla tr:last-child td{border-bottom:none}
-.cu-tabla thead th{height:38px;min-width:40px;font-weight:700;color:var(--muted);font-size:12px}
+.cu-tabla thead th{height:38px;min-width:40px;font-weight:700;color:var(--muted);font-size:13px}
 .cu-tabla .cu-nombre{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;padding:4px 10px 4px 14px;color:var(--text);max-width:128px;box-shadow:1px 0 0 #EEE;cursor:pointer;line-height:1.2}
 .cu-n1,.cu-n2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cu-n1{font-weight:700;font-size:13.5px}
-.cu-n2{font-weight:500;font-size:12px;color:var(--muted)}
-.cu-tabla thead .cu-nombre{color:var(--muted);font-size:12px}
+.cu-n2{font-weight:500;font-size:13px;color:var(--muted)}
+.cu-tabla thead .cu-nombre{color:var(--muted);font-size:13px}
 .cu-tabla .cu-sep-ini{border-left:2px solid #E0E0E0}
 .cu-cel{display:block;width:34px;height:34px;margin:4px 3px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .cu-cel.ok{background:#E8F5E9;color:#2E7D32}
@@ -217,21 +241,21 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .cu-cel.cu-nota{width:40px}
 .cu-cel.cu-nota.prov{background:#FFF8E1;color:#B26A00;outline:2px dashed #E65100;outline-offset:-2px}
 .cu-cel.cu-nota.pend{background:#F5F5F7;color:#9E9E9E}
-.cu-ayuda{font-size:12px;color:var(--muted);text-align:center;padding:2px 8px}
-.cu-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);padding:0 4px}
+.cu-ayuda{font-size:13px;color:var(--muted);text-align:center;padding:2px 8px}
+.cu-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted);padding:0 4px}
 .cu-leyenda b{color:var(--text)}
 /* Prácticas entregadas: texto y barra de progreso bajo P · A · T */
 .alu-entregas{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px}
-.alu-chip{font-size:11.5px;line-height:1;padding:4px 7px;border-radius:8px;background:#F1F1F5;color:var(--muted);white-space:nowrap}
+.alu-chip{font-size:13px;line-height:1;padding:4px 7px;border-radius:8px;background:#F1F1F5;color:var(--muted);white-space:nowrap}
 .alu-chip.ok{background:#E8F5E9;color:#2E7D32}
 .alu-chip.pend{background:#FFF8E1;color:#B26A00}
 .alu-chip.mal{background:#FFEBEE;color:#C62828;font-weight:700}
 /* Tendencia respecto a la última evaluación cerrada */
-.alu-tendencia{margin-left:9px;font-size:12px;font-weight:700;color:var(--muted)}
+.alu-tendencia{margin-left:9px;font-size:13px;font-weight:700;color:var(--muted)}
 .alu-tendencia.sube{color:#2E7D32}
 .alu-tendencia.baja{color:#C62828}
 .alu-nota{width:54px;height:54px;border-radius:14px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:800;line-height:1}
-.alu-nota small{font-size:10px;font-weight:700;margin-top:3px;white-space:nowrap}
+.alu-nota small{font-size:11.5px;font-weight:700;margin-top:3px;white-space:nowrap}
 .alu-nota.ok{background:#E8F5E9;color:#2E7D32}
 .alu-nota.mal{background:#FFEBEE;color:#C62828}
 .alu-nota.prov{background:#FFF8E1;color:#B26A00;border:2px dashed #E65100;position:relative}
@@ -245,7 +269,7 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .eval-enlace.suave{color:var(--muted);font-weight:600;font-size:13px}
 /* Pestañas del módulo fijas abajo */
 .mod-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:900;display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(0,0,0,.06);padding:4px 6px calc(4px + var(--safe-bottom));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.mod-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;color:#757575;font-size:12.5px;font-weight:600;padding:6px 0 4px;cursor:pointer;border-radius:12px;font-family:inherit}
+.mod-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:none;background:none;color:#757575;font-size:13px;font-weight:600;padding:6px 0 4px;cursor:pointer;border-radius:12px;font-family:inherit}
 .mod-nav button svg{width:26px;height:26px}
 .mod-nav button.on{color:var(--navy)}
 .mod-nav button.on svg{background:color-mix(in srgb,var(--navy) 14%,transparent);border-radius:14px;padding:3px 14px;box-sizing:content-box}
@@ -253,8 +277,8 @@ body.con-nav .screen{padding-bottom:110px}
 body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pestañas */
 .eval-punto{width:9px;height:9px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.2);flex-shrink:0}
 .eval-cerrar{border:1.5px solid var(--navy);background:none;color:var(--navy);font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.eval-cerradas{font-size:12.5px;color:var(--muted)}
-.eval-reabrir{border:none;background:none;color:var(--navy);font-size:12.5px;font-weight:700;text-decoration:underline;padding:0;cursor:pointer}
+.eval-cerradas{font-size:13px;color:var(--muted)}
+.eval-reabrir{border:none;background:none;color:var(--navy);font-size:13px;font-weight:700;text-decoration:underline;padding:0;cursor:pointer}
 .primeros-pasos{padding:14px 16px;display:flex;flex-direction:column;gap:10px;margin-bottom:6px}
 .paso-tit{font-weight:700;color:var(--navy);font-size:var(--fs-md)}
 .paso{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm)}
@@ -269,12 +293,24 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .stu-estado.prov{color:#B26A00}
 .stu-estado.ok{color:#2E7D32}
 .stu-estado.pend{color:var(--muted)}
+.stu-iniciales{font-size:20px;font-weight:700;color:inherit}
+.stu-faltas{display:flex;flex-wrap:wrap;gap:6px;padding:2px 16px 12px}
+.stu-falta{border:1.5px solid #FFB74D;background:#FFF8E1;color:#8D5300;border-radius:10px;padding:8px 11px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.stu-falta:active{transform:scale(.97)}
+.ajuste-crit{margin:12px 16px 0;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
+.ajuste-crit>summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:15px;color:var(--navy)}
+.ajuste-crit>summary::-webkit-details-marker{display:none}
+.ajuste-crit>summary span::after{content:' ▾';color:var(--muted)}
+.ajuste-crit[open]>summary span::after{content:' ▴'}
+.ajuste-crit>summary small{font-size:13px;font-weight:500;color:var(--muted)}
+.ajuste-crit>summary small b{color:#B26A00}
+.ajuste-crit .btn-guardar{margin:4px 16px 16px;width:calc(100% - 32px)}
 .stu-detalle summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--navy);list-style:none;padding:2px 0}
 .stu-detalle summary::-webkit-details-marker{display:none}
 .stu-detalle summary::before{content:'▸ '}
 .stu-detalle[open] summary::before{content:'▾ '}
 .stu-detalle-body{margin-top:8px;background:none;color:var(--text);border-top:1px solid var(--border);padding:12px 0 0;display:flex;flex-direction:column;gap:8px}
-.stu-detalle-tit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stu-detalle-tit{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .stu-detalle-body .stu-scores{margin-top:0}
 .stu-detalle-body .score-pill{background:var(--bg)}
 .stu-detalle-body .score-pill .label{color:var(--muted);opacity:1}
@@ -291,9 +327,9 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .ra-fila-nota{font-size:16px;font-weight:800;color:var(--text)}
 .ra-fila.bien .ra-fila-nota{color:#2E7D32}
 .ra-fila.mal .ra-fila-nota{color:#C62828}
-.ra-fila-peso{margin-left:auto;font-size:11px;color:var(--muted)}
-.ra-fila-comp{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
-.stu-detalle-nota{font-size:12px;color:var(--muted)}
+.ra-fila-peso{margin-left:auto;font-size:13px;color:var(--muted)}
+.ra-fila-comp{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.stu-detalle-nota{font-size:13px;color:var(--muted)}
 .stu-acciones{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px}
 .stu-acciones button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer}
 .stu-acciones button.borrar{color:var(--red);border-color:#EF9A9A}
@@ -385,13 +421,13 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .nota-btn.active.heredada{opacity:.45;border-style:dashed}
 .nota-btn.quitar{border-color:var(--border);color:var(--muted);font-family:inherit}
 .nota-btn.quitar:disabled{opacity:.3;cursor:default}
-.franjas{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-bottom:12px;padding:10px 12px;background:#fff;border-radius:12px;border:1px solid var(--border)}
+.franjas{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-bottom:12px;padding:10px 12px;background:#fff;border-radius:12px;border:1px solid var(--border)}
 .rapida-box .franjas{margin:0;background:transparent;border:none;padding:2px 0 0}
 .franjas span{display:flex;align-items:center;gap:5px}
 .franjas i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .rapida-box{margin:4px 16px 0;padding:12px 14px;background:var(--teal-lt);border-radius:14px;display:flex;flex-direction:column;gap:8px}
 .rapida-box .rapida-title{font-size:var(--fs-sm);font-weight:700;color:var(--teal)}
-.rapida-box .rapida-hint{font-size:12px;color:var(--muted);line-height:1.4}
+.rapida-box .rapida-hint{font-size:13px;color:var(--muted);line-height:1.4}
 .score-btn-clear:hover{background:#FEE2E2;color:var(--red)}
 /* Indicador no puntuado: fondo ligeramente distinto para que se note que está vacío */
 .ind-row:has(.score-btn-clear:not(.visible)){background:transparent}
@@ -410,7 +446,7 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .obs-row.obs-info{background:#FAFAFA}
 .obs-row.obs-info .obs-text{color:var(--muted)}
 /* Criterios a los que cuenta un indicador */
-.ind-crits{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.ind-crits{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
 .toggle{display:flex;gap:8px;flex-shrink:0}
 .toggle-btn{padding:10px 18px;border-radius:12px;border:2.5px solid var(--border);background:none;font-size:var(--fs-md);font-weight:700;cursor:pointer;transition:all .15s;color:var(--muted);min-height:52px}
 .toggle-btn.yes.active{background:#E8F5E9;border-color:var(--green);color:#2E7D32}
@@ -424,22 +460,22 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 
 /* ── Criterial subtitle ── */
 .crit-subtitle{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg);border-radius:12px;margin-bottom:12px;font-size:14px;font-weight:600;color:var(--navy)}
-.crit-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;flex-shrink:0}
+.crit-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;flex-shrink:0}
 .crit-badge.crit-p{background:var(--teal)}
 .crit-badge.crit-a{background:#0288D1}
-.crit-badge.crit-t{background:#E65100}
-.crit-hint{font-weight:400;color:var(--muted);font-size:12px;display:none}
+.crit-badge.crit-t{background:#6A1B9A}
+.crit-hint{font-weight:400;color:var(--muted);font-size:13px;display:none}
 @media (min-width:500px){.crit-hint{display:inline}}
 
 /* ── Alumno card ── */
 .alu-avatar{width:52px;height:52px;border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--navy)}
 .alu-avatar span{font-size:16px;font-weight:700;color:#fff;letter-spacing:.02em}
-.alu-legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 4px 4px;font-size:11px;color:var(--muted);justify-content:center}
+.alu-legend{display:flex;flex-wrap:wrap;gap:14px;padding:12px 4px 4px;font-size:13px;color:var(--muted);justify-content:center}
 .alu-legend span{display:inline-flex;align-items:center;gap:5px}
 .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%}
 
 /* ── Rubric legend and section subhead ── */
-.rubric-legend{background:var(--teal-lt);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;font-size:11.5px;color:var(--teal);justify-content:space-around}
+.rubric-legend{background:var(--teal-lt);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;font-size:13px;color:var(--teal);justify-content:space-around}
 .rubric-legend span{display:inline-flex;align-items:center;gap:4px}
 .rubric-legend strong{font-size:14px;font-family:'IBM Plex Mono',monospace;color:var(--teal);background:#fff;min-width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--teal)}
 .section-subhead{font-size:var(--fs-xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 2px 2px;margin-top:6px}
@@ -453,8 +489,8 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 
 /* ── Resumen de clase · responsive ── */
 .resumen-sort-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;background:var(--card);border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow)}
-.resumen-sort-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
-.resumen-sort-btn{border:1.5px solid var(--border);background:var(--bg);color:var(--muted);padding:6px 12px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;min-height:auto}
+.resumen-sort-label{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.resumen-sort-btn{border:1.5px solid var(--border);background:var(--bg);color:var(--muted);padding:6px 12px;border-radius:16px;font-size:13px;font-weight:600;cursor:pointer;min-height:auto}
 .resumen-sort-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .resumen-mobile{display:block}
 .resumen-desktop{display:none}
@@ -463,11 +499,11 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .resumen-mobile-main{flex:1;min-width:0}
 .resumen-mobile-name{font-size:14px;line-height:1.3;margin-bottom:6px;color:var(--text)}
 .resumen-mobile-scores{display:flex;gap:10px;flex-wrap:wrap}
-.resumen-score{display:inline-flex;align-items:center;gap:4px;font-size:12px}
-.resumen-score .lbl{font-weight:700;color:var(--muted);font-size:10px;background:var(--bg);padding:2px 6px;border-radius:6px}
+.resumen-score{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+.resumen-score .lbl{font-weight:700;color:var(--muted);font-size:13px;background:var(--bg);padding:2px 6px;border-radius:6px}
 .resumen-score .val{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px}
 .resumen-global-mobile{border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;align-items:center;min-width:62px;flex-shrink:0}
-.resumen-global-mobile .lbl{font-size:9px;font-weight:800;letter-spacing:.08em;opacity:.9}
+.resumen-global-mobile .lbl{font-size:13px;font-weight:800;letter-spacing:.08em;opacity:.9}
 .resumen-global-mobile .val{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:800;margin-top:2px}
 @media (min-width:680px){
   .resumen-mobile{display:none}
@@ -476,17 +512,17 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 
 /* ── Examen card ── */
 .examen-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
-.examen-header{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#FFF3E0,#FFE0B2)}
+.examen-header{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#F3E5F5,#E1BEE7)}
 .examen-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.examen-num{font-weight:700;font-size:16px;color:#E65100;letter-spacing:.02em}
-.examen-date{border:1.5px solid #FFB74D;background:rgba(255,255,255,.75);border-radius:10px;padding:6px 10px;font-size:13px;color:#5D4037;cursor:pointer;font-family:Outfit,sans-serif;font-weight:600}
+.examen-num{font-weight:700;font-size:16px;color:#6A1B9A;letter-spacing:.02em}
+.examen-date{border:1.5px solid #CE93D8;background:rgba(255,255,255,.75);border-radius:10px;padding:6px 10px;font-size:13px;color:#4A148C;cursor:pointer;font-family:Outfit,sans-serif;font-weight:600}
 .examen-score-row{display:flex;align-items:center;gap:12px}
 .examen-nota{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:800;min-width:58px;text-align:right;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:10px}
-.examen-nombre{width:100%;border:1.5px solid #FFB74D;background:#fff;border-radius:10px;padding:10px 12px;font-size:var(--fs-md);font-weight:700;color:#BF360C}
-.examen-nombre::placeholder{font-weight:500;color:#A1887F}
-.examen-nota-wrap{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#5D4037}
-.examen-nota-input{width:84px;border:1.5px solid #FFB74D;background:#fff;border-radius:10px;padding:6px 8px;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:800;text-align:right}
-.examen-obligatoria{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#5D4037;cursor:pointer;line-height:1.4}
+.examen-nombre{width:100%;border:1.5px solid #CE93D8;background:#fff;border-radius:10px;padding:10px 12px;font-size:var(--fs-md);font-weight:700;color:#4A148C}
+.examen-nombre::placeholder{font-weight:500;color:#9575CD}
+.examen-nota-wrap{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#4A148C}
+.examen-nota-input{width:84px;border:1.5px solid #CE93D8;background:#fff;border-radius:10px;padding:6px 8px;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:800;text-align:right}
+.examen-obligatoria{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#4A148C;cursor:pointer;line-height:1.4}
 .examen-obligatoria input{width:20px;height:20px;accent-color:#C62828;flex-shrink:0;margin-top:1px}
 .examen-card.obligatoria{border:2px solid #C62828}
 .examen-aviso{background:#FFEBEE;color:#C62828;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700}
@@ -494,22 +530,22 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 /* Examen de toda la clase visto desde la ficha del alumno */
 .examen-clase-tit{font-size:var(--fs-md);font-weight:700;color:var(--text)}
 .examen-clase-info{font-size:13px;color:var(--muted)}
-.examen-clase-nota{font-size:12px;color:var(--muted)}
-.examen-crit-sub{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 14px 0}
+.examen-clase-nota{font-size:13px;color:var(--muted)}
+.examen-crit-sub{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:6px 14px 0}
 .examen-otros summary{cursor:pointer;padding:10px 14px;font-size:13px;font-weight:600;color:var(--navy);border-top:1px solid var(--border)}
 .examen-del-btn{background:none;border:1.5px solid rgba(198,40,40,.3);color:var(--red);font-size:18px;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .15s;flex-shrink:0}
 .examen-del-btn:hover{background:#FEE2E2;border-color:var(--red)}
 .examen-crits{padding:14px 18px}
 .examen-crits-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .examen-crits-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--navy);flex-wrap:wrap}
-.examen-crits-count{background:#FFE0B2;color:#E65100;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700}
-.examen-crit-mini-btn{background:var(--bg);border:1.5px solid var(--border);font-size:11px;padding:5px 10px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted);min-height:auto}
-.examen-crit-mini-btn:hover{border-color:#E65100;color:#E65100;background:#FFF3E0}
+.examen-crits-count{background:#E1BEE7;color:#6A1B9A;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:700}
+.examen-crit-mini-btn{background:var(--bg);border:1.5px solid var(--border);font-size:13px;padding:5px 10px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted);min-height:auto}
+.examen-crit-mini-btn:hover{border-color:#6A1B9A;color:#6A1B9A;background:#F3E5F5}
 .examen-crit-list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding:2px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg)}
 .examen-crit-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;background:transparent;transition:background .15s;margin:2px}
-.examen-crit-item:hover{background:rgba(230,81,0,.05)}
-.examen-crit-item.on{background:#FFF3E0}
-.examen-crit-item input[type="checkbox"]{margin-top:3px;width:18px;height:18px;accent-color:#E65100;cursor:pointer;flex-shrink:0}
+.examen-crit-item:hover{background:rgba(106,27,154,.05)}
+.examen-crit-item.on{background:#F3E5F5}
+.examen-crit-item input[type="checkbox"]{margin-top:3px;width:18px;height:18px;accent-color:#6A1B9A;cursor:pointer;flex-shrink:0}
 /* Criterios trabajados por módulo (pantalla de configuración) */
 .ra-block{border-bottom:1px solid var(--border)}
 .ra-block:last-child{border-bottom:none}
@@ -518,7 +554,7 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .ra-block[open] summary{background:var(--teal-lt)}
 .ra-num{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--teal);flex-shrink:0;min-width:34px}
 .ra-text{flex:1;min-width:0;font-size:13px;line-height:1.45;color:var(--text)}
-.ra-count{font-size:12px;font-weight:700;color:var(--muted);flex-shrink:0;white-space:nowrap}
+.ra-count{font-size:13px;font-weight:700;color:var(--muted);flex-shrink:0;white-space:nowrap}
 .ra-count.full{color:var(--teal)}
 .ra-count.none{color:#C62828}
 .ra-actions{display:flex;gap:6px;padding:8px 16px 4px;align-items:center;flex-wrap:wrap}
@@ -526,7 +562,7 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .ra-peso input{width:72px;padding:6px 8px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;text-align:right;background:#fff;color:var(--text)}
 .ra-peso input.custom{border-color:var(--teal);color:var(--teal);font-weight:700}
 .ra-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.ra-chip{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.ra-chip{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .ra-chip.bien{background:#E8F5E9;color:#2E7D32;border-color:#A5D6A7}
 .ra-chip.mal{background:#FFEBEE;color:#C62828;border-color:#EF9A9A}
 .no-supera{margin-top:6px;display:inline-block;background:#FFEBEE;color:#C62828;border-radius:20px;padding:4px 10px;font-size:var(--fs-xs);font-weight:700}
@@ -539,6 +575,44 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .ver-practica-btn img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0;background:var(--bg)}
 .config-act-thumb{width:44px;height:44px;object-fit:cover;border-radius:8px;flex-shrink:0;border:1px solid var(--border);cursor:zoom-in}
 .cp-head{padding:16px;display:flex;flex-direction:column;gap:10px}
+/* Evaluar en cadena */
+.cad-empezar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;border-radius:16px;padding:16px;background:var(--navy);color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.cad-empezar b{display:block;font-size:18px}
+.cad-empezar small{display:block;font-size:13.5px;opacity:.85;margin-top:2px}
+.cad-empezar-ico{font-size:28px}
+.cad-empezar-flecha{margin-left:auto;font-size:28px;opacity:.8}
+.cad-top{display:flex;align-items:center;gap:10px}
+.cad-salir{border:1.5px solid var(--border);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--text);cursor:pointer;font-family:inherit}
+.cad-prac{font-weight:700;font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cad-progreso{height:8px;border-radius:4px;background:#E0E0E0;overflow:hidden}
+.cad-progreso i{display:block;height:100%;background:#43A047;border-radius:4px;transition:width .3s}
+.cad-cuenta{font-size:13px;color:var(--muted);margin-top:-6px}
+.cad-tarjeta{padding:16px;display:flex;flex-direction:column;gap:12px}
+.cad-alumno{display:flex;align-items:center;gap:12px}
+.cad-avatar{width:56px!important;height:56px!important}
+.cad-avatar span{font-size:20px;font-weight:700;color:inherit}
+.cad-nombre{flex:1;min-width:0;line-height:1.15}
+.cad-nombre b{display:block;font-size:24px}
+.cad-nombre span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.cad-pos{font-weight:700;color:var(--muted);font-size:14px}
+.cad-foto{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:120px;border-radius:14px;border:2px dashed var(--border);background:var(--bg);overflow:hidden;cursor:pointer}
+.cad-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cad-foto.con{border-style:solid;min-height:200px}
+.cad-foto.con img{object-fit:cover}
+.cad-foto .cad-plano{opacity:.25}
+.cad-foto-btn{position:relative;margin:12px;padding:12px 18px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cad-foto.con .cad-foto-btn{background:rgba(0,0,0,.6);font-size:14px;padding:8px 12px}
+.cad-nota-tit{font-weight:700;font-size:15px}
+.cad-notas .nota-btn{min-height:54px;font-size:19px}
+.cad-ajustar{border:none;background:none;color:var(--navy);font-weight:700;font-size:14px;cursor:pointer;align-self:flex-start;padding:4px 0;font-family:inherit}
+.cad-nav{display:flex;gap:10px}
+.cad-nav button{flex:1;padding:14px;border-radius:12px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:15px;cursor:pointer;color:var(--text);font-family:inherit}
+.cad-nav button:disabled{opacity:.35}
+.cad-ayuda{font-size:13px;color:var(--muted);text-align:center}
+.cad-fin{padding:28px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.cad-fin-ico{width:64px;height:64px;border-radius:50%;background:#E8F5E9;color:#2E7D32;font-size:34px;display:flex;align-items:center;justify-content:center}
+.cad-fin p{color:var(--muted)}
+.cad-fin button{width:100%}
 .cp-head h3{font-size:var(--fs-lg)}
 .cp-sub{font-size:13px;color:var(--muted);line-height:1.4}
 .cp-fecha{padding:6px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:14px}
@@ -555,7 +629,7 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .cpo-flecha{width:40px;height:40px;flex-shrink:0;border:none;border-radius:50%;background:var(--card);color:var(--navy);font-size:24px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
 .cpo-flecha:disabled{opacity:.3;cursor:default}
 .cpo-ind{flex:1;min-width:0}
-.cpo-num{font-size:12px;font-weight:700;color:var(--muted)}
+.cpo-num{font-size:13px;font-weight:700;color:var(--muted)}
 .cpo-texto{font-size:15px;font-weight:600;color:var(--text);line-height:1.35;margin-top:2px}
 .cpo-todos{flex:1;min-height:44px;padding:8px}
 .cpo-btn{min-height:42px;padding:6px 14px;font-size:15px}
@@ -570,11 +644,11 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .ind-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer}
 .ind-item:last-child{border-bottom:none}
 .ind-item-texto{font-size:var(--fs-sm);line-height:1.35}
-.ind-modo{font-size:11px;font-weight:800;padding:4px 7px;border-radius:7px;flex-shrink:0;min-width:46px;text-align:center}
+.ind-modo{font-size:13px;font-weight:800;padding:4px 7px;border-radius:7px;flex-shrink:0;min-width:46px;text-align:center}
 .ind-modo.nota{background:var(--teal-lt);color:var(--teal)}
 .ind-modo.sino{background:#E1F5FE;color:#0277BD}
 .ind-modo.info{background:#EEEEEE;color:#616161}
-.ind-ra-tit{font-size:12px;font-weight:700;color:var(--navy);padding:10px 14px 4px;position:sticky;top:0;background:var(--bg)}
+.ind-ra-tit{font-size:13px;font-weight:700;color:var(--navy);padding:10px 14px 4px;position:sticky;top:0;background:var(--bg)}
 .calif-card{padding:14px 16px;font-size:13px;line-height:1.55;color:var(--text)}
 .calif-card ul{margin:6px 0 0 18px}
 .calif-card .calif-pesos{margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -585,12 +659,12 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .ra-crit-text{flex:1;min-width:0;font-size:13px;line-height:1.4}
 .ra-crit .crit-badge{width:20px;height:20px;font-size:10px;margin-top:1px}
 .examen-crit-text{flex:1;min-width:0}
-.examen-crit-ce{font-size:12px;font-weight:700;color:#E65100;letter-spacing:.02em}
+.examen-crit-ce{font-size:13px;font-weight:700;color:#6A1B9A;letter-spacing:.02em}
 .examen-crit-desc{font-size:13px;color:var(--text);line-height:1.4;margin-top:2px}
 .examen-no-crits{padding:16px;text-align:center;color:var(--muted);font-size:13px;background:var(--bg);margin:12px 18px 18px;border-radius:10px}
 
 /* ── Modal ── */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:950;display:none;align-items:flex-end;justify-content:center}
 .modal-overlay.open{display:flex}
 .modal{background:var(--card);border-radius:26px 26px 0 0;padding:26px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;animation:slideUp .25s ease;padding-bottom:calc(26px + var(--safe-bottom))}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
@@ -606,21 +680,21 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
 .config-plegable summary::-webkit-details-marker{display:none}
 .config-plegable summary::after{content:"▾";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);transition:transform .2s}
 .config-plegable[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.config-plegable summary small{font-size:12px;font-weight:400;color:var(--muted)}
+.config-plegable summary small{font-size:13px;font-weight:400;color:var(--muted)}
 /* Configurar módulo: título de cada tipo y color propio (P verde azulado, A azul, T naranja), como los criterios */
 .config-tipo-tit{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .config-tipo-tit .crit-badge{width:22px;height:22px;font-size:11px}
 .tipo-p .config-act-num{background:var(--teal-lt);color:var(--teal)}
 .tipo-a .config-act-num{background:var(--sky-lt);color:#0277BD}
-.tipo-t .config-act-num{background:#FFF3E0;color:#E65100}
+.tipo-t .config-act-num{background:#F3E5F5;color:#6A1B9A}
 .card.tipo-p,.config-plegable.tipo-p{border-left:4px solid var(--teal)}
 .card.tipo-a,.config-plegable.tipo-a{border-left:4px solid #0288D1}
-.card.tipo-t{border-left:4px solid #E65100}
+.card.tipo-t{border-left:4px solid #6A1B9A}
 .config-plegable-body{display:flex;flex-direction:column;gap:12px;padding:0 12px 14px}
 .info-section{background:var(--bg);border-radius:14px;overflow:hidden;border:1.5px solid var(--border)}
 .info-section summary{padding:14px 18px;cursor:pointer;font-weight:600;font-size:var(--fs-md);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none}
 .info-section summary::-webkit-details-marker{display:none}
-.info-section summary::after{content:'▼';font-size:12px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.info-section summary::after{content:'▼';font-size:13px;color:var(--muted);transition:transform .2s;flex-shrink:0}
 .info-section[open] summary::after{transform:rotate(180deg)}
 .info-section[open] summary{background:var(--teal-lt);color:var(--teal)}
 .info-content{padding:14px 18px 18px;font-size:var(--fs-sm);line-height:1.65;color:var(--text);border-top:1px solid var(--border)}
@@ -672,12 +746,13 @@ body.con-nav .toast{bottom:96px} /* que los avisos no queden debajo de las pesta
   #configBtn,#pdfBtn{padding:9px 12px!important;font-size:20px!important}
 }
 @media (max-width:400px) {
-  :root{ --fs-xs:13px; --fs-sm:15px; --fs-md:17px; --fs-lg:20px; --fs-xl:24px; --fs-2xl:30px; }
+  :root{
+  /* Escala de letra: 13 (mínimo: ayudas, fechas, leyendas) · 15 (texto) · 17 (destacado) · 20 (títulos de bloque) · 27 (título de pantalla) */ --fs-xs:13px; --fs-sm:15px; --fs-md:17px; --fs-lg:20px; --fs-xl:24px; --fs-2xl:30px; }
   .clase-badge{width:40px;height:52px}
   .clase-banner-info h2{font-size:27px}
   .nota-big{font-size:76px}
   .topbar-title h1{font-size:27px} /* en móvil estrecho algo menos, pero sigue siendo lo más grande de la pantalla */
-  .topbar-title p{font-size:11.5px}
+  .topbar-title p{font-size:13px}
 }
 </style>
 </head>
@@ -726,9 +801,9 @@ try {
       <h1 id="topbarTitle">NEXUS <span style="font-weight:300;font-size:14px;opacity:.75;letter-spacing:.03em">by Xurxo</span></h1>
       <p id="topbarSub">Departamento de Fabricación Mecánica · 2026-2027</p>
     </div>
-    <button class="topbar-action" id="configBtn" style="display:none;align-items:center;gap:7px;font-size:15px;font-weight:600;padding:9px 16px;border-radius:24px;width:auto;white-space:nowrap" onclick="openConfig()" title="Configurar el módulo" aria-label="Configurar el módulo"><span>⚙</span><span class="txt">Configurar</span></button>
-    <button class="topbar-action" id="pdfBtn" style="display:none;align-items:center;gap:7px;font-size:16px;font-weight:600;padding:9px 16px;border-radius:24px;width:auto;white-space:nowrap" onclick="openPDFModal()" title="Exportar informe PDF" aria-label="Exportar informe PDF"><span>📄</span><span class="txt">Exportar informe</span></button>
-    <button class="topbar-action" id="settingsBtn" onclick="openSettings()" title="Ajustes" style="font-size:24px;width:44px;height:44px;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,0.2);border-radius:50%;border:1.5px solid rgba(255,255,255,0.3)">⚙</button>
+    <button class="topbar-action" id="configBtn" style="display:none;align-items:center;gap:7px;font-size:15px;font-weight:600;padding:9px 16px;border-radius:24px;width:auto;white-space:nowrap" onclick="openConfig()" title="Configurar el módulo" aria-label="Configurar el módulo"><span><i data-ico="ajustes"></i></span><span class="txt">Configurar</span></button>
+    <button class="topbar-action" id="pdfBtn" style="display:none;align-items:center;gap:7px;font-size:16px;font-weight:600;padding:9px 16px;border-radius:24px;width:auto;white-space:nowrap" onclick="openPDFModal()" title="Exportar informe PDF" aria-label="Exportar informe PDF"><span><i data-ico="doc"></i></span><span class="txt">Exportar informe</span></button>
+    <button class="topbar-action" id="settingsBtn" onclick="openSettings()" title="Ajustes" style="font-size:24px;width:44px;height:44px;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,0.2);border-radius:50%;border:1.5px solid rgba(255,255,255,0.3)"><i data-ico="ajustes"></i></button>
     <button class="topbar-action" id="infoBtn" onclick="openInfo()" title="Información" style="font-size:20px;font-weight:700;width:44px;height:44px;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,0.2);border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);font-family:'Outfit',sans-serif">ⓘ</button>
   </div>
 
@@ -753,7 +828,7 @@ try {
     <div class="alu-lista" id="alumnosList"></div>
     <div class="cuaderno" id="cuaderno" style="display:none"></div>
     <button class="add-act-btn" id="btn-add-alumno" onclick="openAddAlumno()">＋ Añadir alumno</button>
-    <button class="add-act-btn" id="btn-resumen" onclick="openResumen()" style="margin-top:4px">📊 Ver resumen de clase</button>
+    <button class="add-act-btn" id="btn-resumen" onclick="openResumen()" style="margin-top:4px"><i data-ico="grafico"></i> Ver resumen de clase</button>
   </div>
 
   <!-- S3c: EVALUAR UNA PRÁCTICA A TODA LA CLASE -->
@@ -764,7 +839,7 @@ try {
   <!-- S3b: RESUMEN DE CLASE -->
   <div class="screen" id="screen-resumen">
     <div id="resumen-content"></div>
-    <button class="btn-principal" onclick="exportResumenPDF()" style="margin-top:8px">📄 Exportar PDF de la clase</button>
+    <button class="btn-principal" onclick="exportResumenPDF()" style="margin-top:8px"><i data-ico="doc"></i> Exportar PDF de la clase</button>
   </div>
 
   <!-- S4: ALUMNO -->
@@ -809,9 +884,9 @@ try {
 
       <div class="config-tipo-tit tipo-a"><span class="crit-badge crit-a">A</span><span>Observación de actitud</span></div>
       <details class="config-plegable tipo-a">
-        <summary><span class="config-act-num">👁</span><span class="config-plegable-tx"><b>Hoja de observación</b><small id="config-obs-sub">Frases Sí / No · toca para ver y editar</small></span></summary>
+        <summary><span class="config-act-num"><i data-ico="ojo"></i></span><span class="config-plegable-tx"><b>Hoja de observación</b><small id="config-obs-sub">Frases Sí / No · toca para ver y editar</small></span></summary>
         <div class="config-plegable-body">
-          <p style="font-size:12px;color:var(--muted);padding:0 2px;line-height:1.5">
+          <p style="font-size:13px;color:var(--muted);padding:0 2px;line-height:1.5">
             Frases que observas en el taller y marcas con Sí / No (cuentan para los criterios vinculados). Las informativas aparecen en la ficha y el informe, pero no cuentan para la nota.
           </p>
           <div class="card" id="config-obs-list" style="padding:0;overflow:hidden"></div>
@@ -822,12 +897,12 @@ try {
       <div class="config-tipo-tit tipo-t"><span class="crit-badge crit-t">T</span><span id="config-ex-label">Exámenes</span></div>
       <div id="config-examenes"></div>
 
-      <div class="config-tipo-tit"><span class="crit-badge" style="background:var(--muted)">⚙</span><span>Una vez al curso</span></div>
+      <div class="config-tipo-tit"><span class="crit-badge" style="background:var(--muted)"><i data-ico="ajustes"></i></span><span>Una vez al curso</span></div>
 
       <details class="config-plegable">
         <summary><span class="config-act-num">✓</span><span class="config-plegable-tx"><b>Criterios que trabajo</b><small><span id="config-crits-label"></span> · cálculo de la nota y pesos de los RA</small></span></summary>
         <div class="config-plegable-body">
-          <p style="font-size:12px;color:var(--muted);padding:0 2px;line-height:1.5">
+          <p style="font-size:13px;color:var(--muted);padding:0 2px;line-height:1.5">
             Desmarca los criterios que no vas a trabajar este curso. Dejan de aparecer en prácticas, observación, exámenes y PDF, y no cuentan en la nota. Lo ya puntuado no se borra: si vuelves a marcarlo, reaparece.
           </p>
           <div class="card calif-card" id="config-calif"></div>
@@ -858,10 +933,10 @@ try {
     <div class="form-group" id="ind-crits-group">
       <label class="form-label">Criterios a los que cuenta</label>
       <div id="ind-crits" style="max-height:320px;overflow-y:auto;border:1.5px solid var(--border);border-radius:12px;background:var(--bg)"></div>
-      <p id="ind-crits-count" style="font-size:12px;color:var(--muted);margin-top:6px;text-align:right"></p>
+      <p id="ind-crits-count" style="font-size:13px;color:var(--muted);margin-top:6px;text-align:right"></p>
     </div>
     <button class="btn-primary" onclick="saveIndicador()">Guardar</button>
-    <button class="btn-secondary" id="ind-borrar" style="color:var(--red);border-color:#EF9A9A" onclick="deleteIndicador()">🗑 Borrar indicador</button>
+    <button class="btn-secondary" id="ind-borrar" style="color:var(--red);border-color:#EF9A9A" onclick="deleteIndicador()"><i data-ico="papelera"></i> Borrar indicador</button>
     <button class="btn-secondary" onclick="closeModal('modal-indicador')">Cancelar</button>
   </div>
 </div>
@@ -882,7 +957,7 @@ try {
     <div class="form-group">
       <label class="form-label">Foto de la pieza (opcional)</label>
       <div class="photo-upload" id="photo-drop-act" onclick="document.getElementById('photo-file-act').click()">
-        <span style="font-size:26px">📸</span>
+        <span style="font-size:26px"><i data-ico="camara"></i></span>
         <span id="photo-act-label">Toca para añadir foto</span>
         <input type="file" id="photo-file-act" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoAct(this)" />
       </div>
@@ -892,11 +967,11 @@ try {
     <div class="form-group">
       <label class="form-label" id="act-crit-label">Criterios procedimentales a evaluar</label>
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <button type="button" class="btn-secondary" style="font-size:12px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCritAct(true)">✓ Todos</button>
-        <button type="button" class="btn-secondary" style="font-size:12px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCritAct(false)">✕ Ninguno</button>
+        <button type="button" class="btn-secondary" style="font-size:13px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCritAct(true)">✓ Todos</button>
+        <button type="button" class="btn-secondary" style="font-size:13px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCritAct(false)">✕ Ninguno</button>
       </div>
       <div id="act-crit-list" style="max-height:260px;overflow-y:auto;border:1.5px solid var(--border);border-radius:12px;padding:6px;background:var(--bg)"></div>
-      <p id="act-crit-count" style="font-size:12px;color:var(--muted);margin-top:6px;text-align:right"></p>
+      <p id="act-crit-count" style="font-size:13px;color:var(--muted);margin-top:6px;text-align:right"></p>
     </div>
 
     <button class="btn-primary" onclick="createActividad()">Crear y evaluar</button>
@@ -909,7 +984,7 @@ try {
 <div class="modal-overlay" id="modal-clave" style="z-index:260">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title" id="clave-titulo">🔐 Contraseña de la copia</div>
+    <div class="modal-title" id="clave-titulo"><i data-ico="candado"></i> Contraseña de la copia</div>
     <p id="clave-texto" style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px"></p>
     <div class="form-group">
       <input type="password" class="form-input" id="clave-1" placeholder="Contraseña" autocomplete="new-password"
@@ -956,21 +1031,21 @@ try {
       <label class="form-label">Imagen de la práctica (opcional)</label>
       <div class="photo-upload" id="config-img-drop" onclick="document.getElementById('config-img-file').click()">
         <img id="config-img-preview" alt="" style="display:none;max-width:100%;max-height:220px;border-radius:10px" />
-        <span id="config-img-label">📐 Toca para añadir un plano, croquis o foto de la pieza</span>
+        <span id="config-img-label">Toca para añadir un plano, croquis o foto de la pieza</span>
         <input type="file" id="config-img-file" accept="image/*" style="display:none" onchange="handleConfigImg(this)" />
       </div>
-      <button type="button" id="config-img-quitar" class="btn-secondary" style="display:none;font-size:12px;padding:8px 12px;min-height:auto;margin-top:8px" onclick="setConfigImg(null)">✕ Quitar imagen</button>
+      <button type="button" id="config-img-quitar" class="btn-secondary" style="display:none;font-size:13px;padding:8px 12px;min-height:auto;margin-top:8px" onclick="setConfigImg(null)">✕ Quitar imagen</button>
     </div>
 
     <!-- Selector de criterios P a evaluar -->
     <div class="form-group">
       <label class="form-label" id="config-crit-label">Criterios procedimentales a evaluar</label>
       <div style="display:flex;gap:8px;margin-bottom:8px">
-        <button type="button" class="btn-secondary" style="font-size:12px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCrit(true)">✓ Seleccionar todos</button>
-        <button type="button" class="btn-secondary" style="font-size:12px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCrit(false)">✕ Ninguno</button>
+        <button type="button" class="btn-secondary" style="font-size:13px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCrit(true)">✓ Seleccionar todos</button>
+        <button type="button" class="btn-secondary" style="font-size:13px;padding:8px 12px;min-height:auto;flex:1" onclick="toggleAllCrit(false)">✕ Ninguno</button>
       </div>
       <div id="config-crit-list" style="max-height:320px;overflow-y:auto;border:1.5px solid var(--border);border-radius:12px;padding:6px;background:var(--bg)"></div>
-      <p id="config-crit-count" style="font-size:12px;color:var(--muted);margin-top:6px;text-align:right"></p>
+      <p id="config-crit-count" style="font-size:13px;color:var(--muted);margin-top:6px;text-align:right"></p>
     </div>
 
     <button class="btn-primary" onclick="saveConfigAct()" id="config-save-btn">Añadir</button>
@@ -1011,14 +1086,14 @@ try {
 <div class="modal-overlay" id="modal-settings">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title">⚙ Ajustes</div>
+    <div class="modal-title"><i data-ico="ajustes"></i> Ajustes</div>
 
     <!-- 1. Datos del curso -->
     <div class="form-group">
       <label class="form-label">Año académico</label>
       <input type="text" class="form-input" id="settings-year"
              placeholder="Ej: 2026-2027" maxlength="10" />
-      <span style="font-size:12px;color:var(--muted);margin-top:2px">
+      <span style="font-size:13px;color:var(--muted);margin-top:2px">
         Se mostrará en el encabezado y en los informes PDF.
       </span>
     </div>
@@ -1036,19 +1111,19 @@ try {
     <!-- 2. Módulos que imparto -->
     <div style="border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:14px">
       <div style="font-size:var(--fs-md);font-weight:700">Módulos que imparto este curso</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:-8px">En la pantalla de inicio solo aparecen las clases en las que marques algún módulo.</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:-8px">En la pantalla de inicio solo aparecen las clases en las que marques algún módulo.</div>
       <div id="settings-modulos-list" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
 
     <!-- 3. Guardar -->
     <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
-      <button class="btn-primary" onclick="saveSettings()">💾 Guardar ajustes</button>
+      <button class="btn-primary" onclick="saveSettings()"><i data-ico="guardar"></i> Guardar ajustes</button>
       <button class="btn-secondary" onclick="closeModal('modal-settings')">Cancelar</button>
     </div>
 
     <!-- 4. Gestión de datos -->
     <div style="border-top:1px solid var(--border);padding-top:18px;display:flex;flex-direction:column;gap:14px">
-      <div style="font-size:var(--fs-md);font-weight:700">🗄 Gestión de datos</div>
+      <div style="font-size:var(--fs-md);font-weight:700"><i data-ico="datos"></i> Gestión de datos</div>
 
       <!-- Info de uso -->
       <div id="storage-info" style="background:var(--bg);border-radius:12px;padding:14px;font-size:var(--fs-sm);line-height:1.6;color:var(--text)">
@@ -1057,18 +1132,18 @@ try {
 
       <!-- Backup -->
       <div style="display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">📥 Copia de seguridad</div>
+        <div style="font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em"><i data-ico="descargar"></i> Copia de seguridad</div>
         <button onclick="exportBackup(true)" class="btn-secondary" style="text-align:left;padding:14px 16px">
-          <div style="font-weight:600">🔐 Copia completa (con fotos)</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px">Todos los datos y fotos, cifrados con tu contraseña. Para cambiar de móvil.</div>
+          <div style="font-weight:600"><i data-ico="candado"></i> Copia completa (con fotos)</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Todos los datos y fotos, cifrados con tu contraseña. Para cambiar de móvil.</div>
         </button>
         <button onclick="exportBackup(false)" class="btn-secondary" style="text-align:left;padding:14px 16px">
-          <div style="font-weight:600">🔐 Copia rápida (sin fotos)</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px">Solo datos, cifrados con tu contraseña. Mucho más ligera.</div>
+          <div style="font-weight:600"><i data-ico="candado"></i> Copia rápida (sin fotos)</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Solo datos, cifrados con tu contraseña. Mucho más ligera.</div>
         </button>
         <button onclick="document.getElementById('import-file').click()" class="btn-secondary" style="text-align:left;padding:14px 16px">
-          <div style="font-weight:600">📤 Restaurar copia</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px">Abre una copia hecha antes (te pedirá su contraseña). También lee las copias antiguas sin cifrar.</div>
+          <div style="font-weight:600"><i data-ico="subir"></i> Restaurar copia</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Abre una copia hecha antes (te pedirá su contraseña). También lee las copias antiguas sin cifrar.</div>
         </button>
         <input type="file" id="import-file" accept=".json,application/json" style="display:none" onchange="importBackup(this)" />
       </div>
@@ -1076,18 +1151,18 @@ try {
 
     <!-- 5. Zona de peligro -->
     <div style="border-top:1px solid var(--border);padding-top:16px;display:flex;flex-direction:column;gap:10px">
-      <div style="font-size:var(--fs-xs);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em">🔥 Zona de peligro</div>
+      <div style="font-size:var(--fs-xs);font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em"><i data-ico="alerta"></i> Zona de peligro</div>
 
       <button onclick="confirmDeletePhotos()"
         style="background:none;border:2px solid var(--amber);color:var(--amber);padding:12px;border-radius:12px;font-size:var(--fs-sm);font-weight:600;cursor:pointer;width:100%;text-align:left">
-        📷 Borrar solo fotos
-        <div style="font-size:11px;font-weight:400;color:var(--muted);margin-top:3px">Libera espacio manteniendo todas las evaluaciones.</div>
+        <i data-ico="camara"></i> Borrar solo fotos
+        <div style="font-size:13px;font-weight:400;color:var(--muted);margin-top:3px">Libera espacio manteniendo todas las evaluaciones.</div>
       </button>
 
       <button onclick="confirmDeleteAll()"
         style="background:none;border:2px solid var(--red);color:var(--red);padding:14px;border-radius:14px;font-size:var(--fs-sm);font-weight:600;cursor:pointer;width:100%;text-align:left">
-        🗑 Borrar TODOS los datos
-        <div style="font-size:11px;font-weight:400;color:var(--muted);margin-top:3px">Elimina evaluaciones, alumnos personalizados y configuración. Acción irreversible.</div>
+        <i data-ico="papelera"></i> Borrar TODOS los datos
+        <div style="font-size:13px;font-weight:400;color:var(--muted);margin-top:3px">Elimina evaluaciones, alumnos personalizados y configuración. Acción irreversible.</div>
       </button>
     </div>
   </div>
@@ -1105,7 +1180,7 @@ try {
         <img src="icon-192.png" alt="NEXUS" style="width:64px;height:64px;border-radius:14px;flex-shrink:0;object-fit:cover" />
         <div>
           <div style="font-size:22px;font-weight:700;letter-spacing:.02em">NEXUS</div>
-          <div style="font-size:12px;opacity:.85;letter-spacing:.05em;text-transform:uppercase;font-weight:500">by Xurxo</div>
+          <div style="font-size:13px;opacity:.85;letter-spacing:.05em;text-transform:uppercase;font-weight:500">by Xurxo</div>
         </div>
       </div>
       <div style="font-size:13px;opacity:.9;line-height:1.55">
@@ -1114,10 +1189,10 @@ try {
       </div>
       <div id="install-prompt" style="display:none;margin-top:14px">
         <button onclick="installPWA()" style="background:#fff;color:#1A237E;border:none;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;font-size:14px">
-          📲 Instalar como app en este dispositivo
+          <i data-ico="movil"></i> Instalar como app en este dispositivo
         </button>
       </div>
-      <div id="installed-hint" style="display:none;margin-top:12px;font-size:12px;opacity:.85">
+      <div id="installed-hint" style="display:none;margin-top:12px;font-size:13px;opacity:.85">
         ✓ Instalada como PWA — datos protegidos.
       </div>
     </div>
@@ -1127,10 +1202,10 @@ try {
 
       <!-- 1. Cómo usarla -->
       <details class="info-section">
-        <summary>🚀 Cómo usar la app</summary>
+        <summary><i data-ico="libro"></i> Cómo usar la app</summary>
         <div class="info-content">
           <p><strong>Antes de empezar (una vez por módulo):</strong></p>
-          <p>Entra en el módulo y pulsa <strong>⚙ Configurar</strong>. Está ordenado como las pestañas de la ficha, cada tipo con su color:</p>
+          <p>Entra en el módulo y pulsa <strong><i data-ico="ajustes"></i> Configurar</strong>. Está ordenado como las pestañas de la ficha, cada tipo con su color:</p>
           <p>• <strong>P · Prácticas:</strong> define las prácticas (nombre, imagen del plano o la pieza, e indicadores que evalúa). Debajo, en «Indicadores», están las frases de 0 a 10 que usan las prácticas y los exámenes.</p>
           <p>• <strong>A · Hoja de observación:</strong> las frases que marcas con Sí / No en el taller. Las informativas aparecen en la ficha y el informe, pero no cuentan para la nota.</p>
           <p>• <strong>T · Exámenes:</strong> puedes prepararlos con antelación (nombre, fecha prevista, si es obligatorio e indicadores que evalúa).</p>
@@ -1138,25 +1213,25 @@ try {
           <p>Todos los módulos traen una propuesta de indicadores y frases que cubre sus criterios de práctica y actitud: revísala y adáptala a tu programación.</p>
 
           <p style="margin-top:14px"><strong>Flujo básico:</strong></p>
-          <p>1. Elige la clase. Solo aparecen las clases y los módulos que impartes: se marcan en ⚙ Ajustes → Módulos que imparto.</p>
+          <p>1. Elige la clase. Solo aparecen las clases y los módulos que impartes: se marcan en <i data-ico="ajustes"></i> Ajustes → Módulos que imparto.</p>
           <p>2. Elige el módulo. Verás la lista de alumnos con su nota en curso.</p>
-          <p>3. Lo más rápido: <strong>📋 Evaluar a toda la clase</strong>. O entra en un alumno y evalúa en sus 3 pestañas: <strong>Prácticas · Observación · Examen</strong>.</p>
+          <p>3. Lo más rápido: <strong><i data-ico="lista"></i> Evaluar a toda la clase</strong>. O entra en un alumno y evalúa en sus 3 pestañas: <strong>Prácticas · Observación · Examen</strong>.</p>
           <p>Para volver atrás, usa el gesto de atrás del móvil o el botón ‹ de abajo a la derecha (se aparta al bajar por una lista y vuelve al subir).</p>
 
-          <p style="margin-top:14px"><strong>📋 Evaluar a toda la clase:</strong></p>
+          <p style="margin-top:14px"><strong><i data-ico="lista"></i> Evaluar a toda la clase:</strong></p>
           <p>• <strong>Prácticas:</strong> elige la práctica, pulsa «Poner a todos» con la nota más habitual y cambia solo a quien se salga. Quien no la haya hecho, sin nota (✕).</p>
           <p>• <strong>Observación de actitud:</strong> un indicador cada vez, Sí o No por alumno, con «Todos Sí» para ir rápido y ‹ › para pasar de frase.</p>
           <p>• <strong>Exámenes:</strong> el examen se crea una sola vez y escribes la nota de cada alumno seguida, pasando al siguiente con Intro. En la ficha de cada alumno aparece con su nota.</p>
 
           <p style="margin-top:14px"><strong>Prácticas (P):</strong></p>
-          <p>Pon la <strong>nota de la práctica de 0 a 10</strong>: se aplica a todos sus indicadores. Si alguno destaca o falla, ajústalo con su propia nota. Con <strong>📐 Ver la práctica</strong> se abre su imagen a pantalla completa.</p>
+          <p>Pon la <strong>nota de la práctica de 0 a 10</strong>: se aplica a todos sus indicadores. Si alguno destaca o falla, ajústalo con su propia nota. Con <strong><i data-ico="plano"></i> Ver la práctica</strong> se abre su imagen a pantalla completa.</p>
 
           <p style="margin-top:14px"><strong>Observación (A):</strong></p>
           <p>Crea una sesión con su fecha y marca Sí / No en cada frase. La nota de la sesión es el porcentaje de Sí (3 Sí de 4 = 7,5) y la actitud es la media de las sesiones. Cada frase cuenta también para los criterios a los que está vinculada (Sí = 10, No = 0).</p>
 
           <p style="margin-top:14px"><strong>Examen (T):</strong></p>
           <p>Pon nombre, fecha y nota (admite decimales) y marca en «Qué evalúa» los <strong>indicadores</strong> del examen (o, plegados debajo, criterios sueltos). Si no marcas nada, cuenta para todos los criterios de teoría. Un examen cuenta siempre en la parte de teoría, aunque evalúe criterios de procedimiento.</p>
-          <p>Marca un examen como <strong>🔒 obligatorio</strong> (p. ej. la prueba de seguridad para bajar al taller) y el alumno no podrá aprobar el módulo hasta superarlo con un 5.</p>
+          <p>Marca un examen como <strong><i data-ico="candado"></i> obligatorio</strong> (p. ej. la prueba de seguridad para bajar al taller) y el alumno no podrá aprobar el módulo hasta superarlo con un 5.</p>
 
           <p style="margin-top:14px"><strong>Botones «✓ Guardar»:</strong></p>
           <p>La app guarda sola cada nota al momento. Los botones verdes «✓ Guardar práctica / observación / examen» confirman lo hecho (con un resumen y lo que falte) y te devuelven atrás. Si sales sin pulsarlos, no se pierde nada.</p>
@@ -1165,13 +1240,13 @@ try {
           <p>En la lista de alumnos, «Cerrar 1ª» guarda la nota de cada alumno en ese momento. Luego verás la tendencia (↑ ↓ =) respecto a la última evaluación cerrada.</p>
 
           <p style="margin-top:14px"><strong>Informes:</strong></p>
-          <p>Desde cada alumno, <strong>📄 Exportar informe</strong> genera un PDF con la nota de cada RA, la nota del módulo (en curso o cerrada), las evaluaciones cerradas, las prácticas con sus fotos, la observación y los exámenes. Desde la lista de alumnos, <strong>📊 Ver resumen de clase</strong> muestra a toda la clase y permite exportar el PDF de la clase, con una columna por cada evaluación cerrada.</p>
+          <p>Desde cada alumno, <strong><i data-ico="doc"></i> Exportar informe</strong> genera un PDF con la nota de cada RA, la nota del módulo (en curso o cerrada), las evaluaciones cerradas, las prácticas con sus fotos, la observación y los exámenes. Desde la lista de alumnos, <strong><i data-ico="grafico"></i> Ver resumen de clase</strong> muestra a toda la clase y permite exportar el PDF de la clase, con una columna por cada evaluación cerrada.</p>
         </div>
       </details>
 
       <!-- 2. Sistema de evaluación -->
       <details class="info-section">
-        <summary>📐 Sistema de evaluación</summary>
+        <summary><i data-ico="plano"></i> Sistema de evaluación</summary>
         <div class="info-content">
           <p>La nota del módulo se calcula por <strong>resultados de aprendizaje</strong> (Orden 18/09/2025, arts. 2.7 y 19):</p>
           <p style="background:var(--bg);padding:10px 14px;border-radius:10px;margin:10px 0">
@@ -1180,7 +1255,7 @@ try {
           <p><strong>Condición de aprobado:</strong> todos los RA con 5 o más y cada parte (prácticas, actitud y teoría) con 5 o más. Si no, la nota queda en <strong>4 como máximo</strong>.</p>
           <p><strong>Cada parte es la media de lo que ves en pantalla:</strong> prácticas = media de las notas de las prácticas · actitud = media de las sesiones de observación (% de Sí) · teoría = media de los exámenes. Un examen cuenta siempre en teoría, aunque evalúe criterios de procedimiento (por ejemplo, la prueba de seguridad).</p>
           <p><strong>Por qué la nota del módulo no es la media de las partes:</strong> sale de los RA, y cada RA de sus criterios. Muchos RA incluyen criterios de actitud, orden o seguridad que se evalúan con la observación, así que un alumno que trabaja bien en el taller puede tener más nota en un RA que en su práctica o su examen. En la ficha, «Ver detalle de la nota» muestra cada RA con su nota y de dónde sale (cuántos criterios vienen de prácticas, de observación o de exámenes, y con qué media).</p>
-          <p>La nota final es <strong>entera, de 1 a 10</strong>. Los pesos de los RA se configuran en ⚙ Configurar → Criterios que trabajo (por defecto, todos iguales).</p>
+          <p>La nota final es <strong>entera, de 1 a 10</strong>. Los pesos de los RA se configuran en <i data-ico="ajustes"></i> Configurar → Criterios que trabajo (por defecto, todos iguales).</p>
           <p>La nota es <strong>acumulada</strong> (todo lo evaluado desde el inicio de curso) y está <strong>en curso</strong> hasta que cierras la evaluación con el botón «Cerrar» de la lista de alumnos. Al cerrar, se guarda la nota de cada alumno en ese momento y ya no cambia; aparece en la lista, en la ficha y en el informe PDF. Si te equivocas, puedes reabrir la última evaluación cerrada.</p>
           <p>Si a un alumno le falta por evaluar alguna parte (prácticas, actitud o teoría), su nota sale en ámbar con el aviso «falta…». Un criterio o un RA sin ninguna nota no cuenta en la media: aparece como sin evaluar (por ejemplo, si aún no se ha trabajado). Antes de la evaluación final, revisa que cada alumno tenga alguna nota en todos los RA.</p>
           <p><strong>Colores de las notas</strong> (iguales en toda la app y en los PDF): rojo, no llega a 5 · verde, aprobado (más intenso cuanto más alta) · ámbar, falta alguna parte · gris, sin notas.</p>
@@ -1203,12 +1278,12 @@ try {
 
       <!-- 3. Almacenamiento -->
       <details class="info-section">
-        <summary>💾 Almacenamiento y espacio</summary>
+        <summary><i data-ico="guardar"></i> Almacenamiento y espacio</summary>
         <div class="info-content">
           <p>Los datos se guardan en <strong>IndexedDB</strong> del navegador — una base de datos local del dispositivo.</p>
 
           <p style="margin-top:12px"><strong>¿Cuánto espacio necesita?</strong></p>
-          <p>Orientativo: para 40 alumnos con fotos de prácticas, unos <strong>40-80 MB</strong>. El navegador te deja usar centenares de MB, así que sobra espacio. Puedes ver el uso real en ⚙ Ajustes → Gestión de datos.</p>
+          <p>Orientativo: para 40 alumnos con fotos de prácticas, unos <strong>40-80 MB</strong>. El navegador te deja usar centenares de MB, así que sobra espacio. Puedes ver el uso real en <i data-ico="ajustes"></i> Ajustes → Gestión de datos.</p>
 
           <p style="margin-top:12px"><strong>¿Cuándo se guarda?</strong></p>
           <p>Cada cambio se guarda automáticamente al momento, y también al cambiar de app o cerrar la ventana. Si algún guardado falla, aparece un aviso rojo con el botón «Reintentar»: en ese caso, no cierres la app y haz una copia de seguridad.</p>
@@ -1220,14 +1295,14 @@ try {
           <p>Si usas la app solo como página web y pasas mucho tiempo sin abrirla (ej. Safari iOS tras ~7 días), el navegador <strong>puede</strong> borrar los datos. Por eso conviene instalarla.</p>
 
           <p style="margin-top:12px"><strong>Copias de seguridad:</strong></p>
-          <p>Ve a ⚙ Ajustes → Gestión de datos → Copia completa. Te pide una contraseña y descarga un archivo cifrado: sin la contraseña nadie puede leerlo, aunque el archivo acabe en manos de otra persona. Si olvidas la contraseña, esa copia no se puede recuperar. Para recuperarla, usa "Restaurar copia". Si pasan 7 días sin copia, la app te lo recuerda al abrirla. La fecha de la última copia aparece en Gestión de datos.</p>
-          <p>🔐 Las copias se guardan <strong>cifradas</strong> (AES de 256 bits) con la contraseña que eliges al hacerlas: sin ella, el archivo no se puede leer. Aun así, guárdalo preferiblemente en el almacenamiento corporativo de la Junta y usa una contraseña que no uses en otros sitios. Las copias antiguas (anteriores a la v88) no están cifradas: bórralas cuando tengas una copia nueva.</p>
+          <p>Ve a <i data-ico="ajustes"></i> Ajustes → Gestión de datos → Copia completa. Te pide una contraseña y descarga un archivo cifrado: sin la contraseña nadie puede leerlo, aunque el archivo acabe en manos de otra persona. Si olvidas la contraseña, esa copia no se puede recuperar. Para recuperarla, usa "Restaurar copia". Si pasan 7 días sin copia, la app te lo recuerda al abrirla. La fecha de la última copia aparece en Gestión de datos.</p>
+          <p><i data-ico="candado"></i> Las copias se guardan <strong>cifradas</strong> (AES de 256 bits) con la contraseña que eliges al hacerlas: sin ella, el archivo no se puede leer. Aun así, guárdalo preferiblemente en el almacenamiento corporativo de la Junta y usa una contraseña que no uses en otros sitios. Las copias antiguas (anteriores a la v88) no están cifradas: bórralas cuando tengas una copia nueva.</p>
         </div>
       </details>
 
       <!-- 4. Protección de datos -->
       <details class="info-section">
-        <summary>🔒 Protección de datos</summary>
+        <summary><i data-ico="candado"></i> Protección de datos</summary>
         <div class="info-content">
           <p><strong>Los datos del alumnado nunca salen de tu dispositivo.</strong> NEXUS no tiene servidor, no hay cuenta, no hay login, no hay sincronización en la nube.</p>
           <p>Lo único que la app descarga de internet es su tipografía (Google Fonts) y la librería que genera los PDF (cdnjs). En esas descargas no se envía ningún dato de alumnos ni de notas.</p>
@@ -1245,13 +1320,13 @@ try {
           <p>Como cualquier herramienta personal de apoyo, el uso de esta app es responsabilidad profesional del docente. Si tienes dudas sobre tratamiento de datos, consulta al Delegado de Protección de Datos de tu centro: <strong>dpd.ced@juntadeandalucia.es</strong></p>
 
           <p style="margin-top:12px"><strong>Cómo borrar todo:</strong></p>
-          <p>⚙ Ajustes → Zona de peligro → Borrar TODOS los datos. Requiere escribir "BORRAR" y es irreversible.</p>
+          <p><i data-ico="ajustes"></i> Ajustes → Zona de peligro → Borrar TODOS los datos. Requiere escribir "BORRAR" y es irreversible.</p>
         </div>
       </details>
 
       <!-- 5. FAQ -->
       <details class="info-section">
-        <summary>❓ Preguntas frecuentes</summary>
+        <summary><i data-ico="ayuda"></i> Preguntas frecuentes</summary>
         <div class="info-content">
           <p><strong>¿Funciona sin internet?</strong></p>
           <p>Sí, una vez instalada como PWA funciona sin conexión.</p>
@@ -1260,7 +1335,7 @@ try {
           <p>No hay sincronización automática. Haz una copia en un dispositivo y restáurala en el otro (Ajustes → Gestión de datos). Ten en cuenta que restaurar sustituye todos los datos del dispositivo de destino.</p>
 
           <p style="margin-top:10px"><strong>¿Y si cambio de móvil?</strong></p>
-          <p>Antes de cambiar: ⚙ Ajustes → Gestión de datos → Copia completa (con tu contraseña). En el móvil nuevo: instala la app y en ⚙ Ajustes → Gestión de datos → Restaurar copia; te pedirá esa contraseña.</p>
+          <p>Antes de cambiar: <i data-ico="ajustes"></i> Ajustes → Gestión de datos → Copia completa (con tu contraseña). En el móvil nuevo: instala la app y en <i data-ico="ajustes"></i> Ajustes → Gestión de datos → Restaurar copia; te pedirá esa contraseña.</p>
 
           <p style="margin-top:10px"><strong>¿Se pueden compartir los datos con compañeros?</strong></p>
           <p>No se recomienda. Los datos de evaluación son personales y confidenciales.</p>
@@ -1269,7 +1344,7 @@ try {
           <p>Exporta copia completa, guárdala en sitio seguro, y usa "Borrar TODOS los datos" para empezar limpio el siguiente curso.</p>
 
           <p style="margin-top:10px"><strong>¿Puedo imprimir las evaluaciones?</strong></p>
-          <p>Sí. Desde cada alumno pulsa "📄 Exportar informe": el PDF incluye la nota de cada RA, la nota del módulo, las evaluaciones cerradas, las puntuaciones y las fotos de prácticas. Para toda la clase, usa "📊 Ver resumen de clase" → "Exportar PDF de la clase".</p>
+          <p>Sí. Desde cada alumno pulsa "<i data-ico="doc"></i> Exportar informe": el PDF incluye la nota de cada RA, la nota del módulo, las evaluaciones cerradas, las puntuaciones y las fotos de prácticas. Para toda la clase, usa "<i data-ico="grafico"></i> Ver resumen de clase" → "Exportar PDF de la clase".</p>
 
           <p style="margin-top:10px"><strong>¿Cómo se actualiza la app?</strong></p>
           <p>Cuando hay una versión nueva, al abrir la app aparece el aviso «Hay una versión nueva de NEXUS» con el botón «Actualizar». Tus datos no se tocan.</p>
@@ -1281,7 +1356,7 @@ try {
 
       <!-- 6. Técnica -->
       <details class="info-section">
-        <summary>🛠 Información técnica</summary>
+        <summary><i data-ico="ajustes"></i> Información técnica</summary>
         <div class="info-content">
           <p><strong>Versión:</strong> <span id="app-version"></span></p>
           <p><strong>Stack:</strong> HTML5 + JavaScript puro, sin frameworks</p>
@@ -1289,8 +1364,8 @@ try {
           <p><strong>PDF:</strong> jsPDF</p>
           <p><strong>Instalación:</strong> PWA con Service Worker</p>
           <p><strong>Licencia:</strong> Uso personal docente</p>
-          <p style="margin-top:12px;font-size:12px;color:var(--muted)">
-            Hecha por un docente, para docentes. Con ❤ desde Andalucía.
+          <p style="margin-top:12px;font-size:13px;color:var(--muted)">
+            Hecha por un docente, para docentes. Con <i data-ico="corazon"></i> desde Andalucía.
           </p>
         </div>
       </details>
@@ -1305,21 +1380,21 @@ try {
 <div class="modal-overlay" id="modal-obs-pdf">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title">📝 Observaciones para el informe</div>
+    <div class="modal-title"><i data-ico="lapiz"></i> Observaciones para el informe</div>
     <p style="color:var(--muted);font-size:var(--fs-sm);margin-bottom:10px;line-height:1.5">
       Añade comentarios generales que aparecerán en el PDF. Puedes dejarlo vacío si no quieres incluir observaciones.
     </p>
-    <div id="obs-pdf-hint" style="display:none;background:#E0F2F1;color:var(--teal);padding:8px 12px;border-radius:10px;font-size:12px;margin-bottom:10px;line-height:1.4">
-      💡 Hay observaciones guardadas de este alumno. Puedes editarlas o dejarlas como están.
+    <div id="obs-pdf-hint" style="display:none;background:#E0F2F1;color:var(--teal);padding:8px 12px;border-radius:10px;font-size:13px;margin-bottom:10px;line-height:1.4">
+      <i data-ico="info"></i> Hay observaciones guardadas de este alumno. Puedes editarlas o dejarlas como están.
     </div>
     <div class="form-group">
       <label class="form-label">Observaciones del profesor</label>
       <textarea class="form-input" id="obs-pdf-text" rows="6"
                 style="resize:vertical;min-height:120px;font-family:inherit;line-height:1.5"
                 placeholder="Ej: Muestra una evolución positiva en el trimestre. Debe reforzar el uso del equipo de protección individual..."></textarea>
-      <span style="font-size:11px;color:var(--muted);margin-top:4px">💾 Se guardan automáticamente para este alumno y módulo, acumulando entre informes.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:4px"><i data-ico="guardar"></i> Se guardan automáticamente para este alumno y módulo, acumulando entre informes.</span>
     </div>
-    <button class="btn-primary" onclick="confirmGenerarPDF()">📄 Generar PDF</button>
+    <button class="btn-primary" onclick="confirmGenerarPDF()"><i data-ico="doc"></i> Generar PDF</button>
     <button class="btn-secondary" onclick="closeModal('modal-obs-pdf')">Cancelar</button>
   </div>
 </div>
@@ -1328,7 +1403,7 @@ try {
 <div class="modal-overlay" id="modal-del-confirm">
   <div class="modal">
     <div class="modal-handle"></div>
-    <div class="modal-title" style="color:var(--red)">⚠ Borrar todos los datos</div>
+    <div class="modal-title" style="color:var(--red)"><i data-ico="alerta"></i> Borrar todos los datos</div>
     <p style="color:var(--text);line-height:1.6;margin-bottom:14px">
       Esta acción eliminará <strong>permanentemente</strong> todas las evaluaciones, fotos, alumnos personalizados y configuración. <strong>No se puede deshacer.</strong>
     </p>
@@ -1339,7 +1414,7 @@ try {
       <label class="form-label">Para confirmar, escribe <strong>BORRAR</strong> en mayúsculas:</label>
       <input type="text" class="form-input" id="del-confirm-input" placeholder="BORRAR" autocomplete="off" />
     </div>
-    <button class="btn-primary" style="background:var(--red)" onclick="executeDeleteAll()">🗑 Borrar todo</button>
+    <button class="btn-primary" style="background:var(--red)" onclick="executeDeleteAll()"><i data-ico="papelera"></i> Borrar todo</button>
     <button class="btn-secondary" onclick="closeModal('modal-del-confirm')">Cancelar</button>
   </div>
 </div>
@@ -1350,7 +1425,7 @@ try {
 <script>
 // Versión de la app: se muestra en ⓘ Información técnica y se guarda en las copias de seguridad.
 // Al publicar una versión nueva, cámbiala aquí y en CACHE_NAME de sw.js (mismo número).
-const APP_VERSION = 'v103';
+const APP_VERSION = 'v108';
 
 // ═══════════ DATA ═══════════
 const CLASES = [
@@ -1384,6 +1459,46 @@ const ICONOS_CLASE = {
   martillo: `<rect x="11.5" y="4.5" width="9" height="5" rx="1" transform="rotate(45 16 7)"/><path d="M14.5 8.5l-10 10" stroke-width="3"/>`,
   ventana:  `<rect x="4" y="3" width="16" height="18" rx="1.2"/><path d="M12 3v18M4 12h16"/><path d="M7.5 6.5l2 2"/>`,
 };
+// ═══════════ ICONOS DE LA INTERFAZ ═══════════
+// Iconos de línea propios (mismo trazo que los de las pestañas) en lugar de emojis, que cambian según el móvil.
+// En el HTML se escribe <i data-ico="nombre"></i> y aquí se dibuja; un observador los dibuja también en lo que se pinta después.
+const ICONOS_UI = {
+  ajustes:   '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/>',
+  alerta:    '<path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.2M12 17.2h.01"/>',
+  lista:     '<rect x="5.5" y="4" width="13" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+  ojo:       '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  camara:    '<path d="M4 7.5h3l1.8-2.5h6.4L17 7.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.6"/>',
+  papelera:  '<path d="M4 7h16M9.5 7V4h5v3M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/>',
+  candado:   '<rect x="5" y="10.5" width="14" height="10.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  lapiz:     '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  plano:     '<path d="M4 20V4l16 16H4z"/><path d="M8 16v-3.5l3.5 3.5H8z"/>',
+  guardar:   '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7.5 3v5h8V3M7 21v-7h10v7"/>',
+  doc:       '<path d="M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 17h5"/>',
+  grafico:   '<path d="M3 20.5h18M6.5 20.5V12M12 20.5V5M17.5 20.5V9"/>',
+  grupo:     '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/>',
+  movil:     '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/>',
+  llave:     '<path d="M14.7 6.3a4.5 4.5 0 0 0-5.8 5.8L3.5 17.5l3 3 5.4-5.4a4.5 4.5 0 0 0 5.8-5.8l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  reloj:     '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  prohibido: '<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
+  datos:     '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  descargar: '<path d="M12 3.5v11.5M7 10l5 5 5-5M4 20.5h16"/>',
+  subir:     '<path d="M12 20V8.5M7 13.5l5-5 5 5M4 3.5h16"/>',
+  ayuda:     '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/>',
+  corazon:   '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>',
+  info:      '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.4.3.6.8.6 1.3V16h6v-.9c0-.5.2-1 .6-1.3A6 6 0 0 0 12 3z"/>',
+  libro:     '<path d="M3.5 5h6a2.5 2.5 0 0 1 2.5 2.5V20a2 2 0 0 0-2-2H3.5zM20.5 5h-6A2.5 2.5 0 0 0 12 7.5V20a2 2 0 0 1 2-2h6.5z"/>',
+  caja:      '<path d="M3.5 7.5L12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/>',
+  calendario:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  refrescar: '<path d="M19.5 11A7.5 7.5 0 0 0 5.6 7.5M4.5 4v4h4M4.5 13a7.5 7.5 0 0 0 13.9 3.5M19.5 20v-4h-4"/>',
+};
+const icoSVG = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS_UI[n] || ''}</svg>`;
+function dibujarIconos(raiz = document) {
+  raiz.querySelectorAll?.('i[data-ico]:not([data-ok])').forEach(el => { el.innerHTML = icoSVG(el.dataset.ico); el.dataset.ok = '1'; el.classList.add('ico-w'); });
+}
+dibujarIconos();
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) {
+  if (n.matches?.('i[data-ico]')) dibujarIconos(n.parentNode); else dibujarIconos(n); } })
+  .observe(document.documentElement, { childList: true, subtree: true });
 const iconoClase = (c, size = 42) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS_CLASE[c.icono] || ''}</svg>`;
 // Módulos de una clase: los de FPB van aparte; los del CFGM se agrupan por curso
@@ -2700,6 +2815,12 @@ function showScreen(id,title,sub,showConf=false) {
   if (clase) { app.style.setProperty('--navy', clase.color1); app.style.setProperty('--navy2', clase.color2); }
   else { app.style.removeProperty('--navy'); app.style.removeProperty('--navy2'); }
   pintarRuta(id, clase);
+  // Icono del módulo (el mismo de la lista de módulos, con su fondo) delante de su nombre, solo en la pantalla del módulo.
+  // Va dentro del título, en la primera línea, para que la segunda línea conserve todo el ancho.
+  const modIco = id === 'screen-alumnos' ? getModulo() : null;
+  if (clase && modIco?.icon) {
+    _titleEl.innerHTML = `<span class="h1-icono" style="background:${modIco.bg || '#fff'}" aria-hidden="true"><i>${modIco.icon}</i></span>${escHTML(title)}`;
+  }
   // El módulo ya está en la ruta: el subtítulo solo se deja si añade algo (horas, código, curso)
   if (['screen-alumno', 'screen-clase-practica', 'screen-resumen'].includes(id)) _subEl.style.display = 'none';
   document.getElementById('backFab').style.display=navHistory.length>1?'':'none';
@@ -2816,9 +2937,9 @@ function renderClases() {
   const clases = CLASES.filter(c => modsActivosDe(c).length);
   if (!clases.length) {
     document.getElementById('clasesList').innerHTML = `<div class="card empty" style="padding:28px 20px">
-      <div class="empty-icon">📚</div>
+      <div class="empty-icon"><i data-ico="libro"></i></div>
       <p>No tienes ningún módulo marcado como impartido.<br>Elige en Ajustes los módulos que das este curso.</p>
-      <button class="btn-principal" style="margin-top:14px" onclick="openSettings()">⚙ Elegir mis módulos</button>
+      <button class="btn-principal" style="margin-top:14px" onclick="openSettings()"><i data-ico="ajustes"></i> Elegir mis módulos</button>
     </div>`;
     return;
   }
@@ -2908,7 +3029,7 @@ function setConfigImg(dataURL) {
   prev.style.display = S._configImg ? 'block' : 'none';
   document.getElementById('config-img-label').textContent = S._configImg
     ? 'Toca para cambiar la imagen'
-    : '📐 Toca para añadir un plano, croquis o foto de la pieza';
+    : 'Toca para añadir un plano, croquis o foto de la pieza';
   document.getElementById('config-img-drop').classList.toggle('has-photo', !!S._configImg);
   document.getElementById('config-img-quitar').style.display = S._configImg ? '' : 'none';
   document.getElementById('config-img-file').value = '';
@@ -2947,7 +3068,7 @@ function verImagenDeAct(ai) {
   if (act) verImagenPractica(act.nombre);
 }
 const botonVerPractica = (onclick, imagen) => imagen
-  ? `<button class="ver-practica-btn" onclick="event.stopPropagation();${onclick}"><img src="${imagen}" alt="" />📐 Ver la práctica</button>`
+  ? `<button class="ver-practica-btn" onclick="event.stopPropagation();${onclick}"><img src="${imagen}" alt="" /><i data-ico="plano"></i> Ver la práctica</button>`
   : '';
 function verImagenConfig(i) {
   const d = (S.configActs[S._configModId] || [])[i];
@@ -3005,7 +3126,7 @@ function renderConfigCritList(selectedCrits) {
              onchange="updateConfigCritCount();this.parentElement.style.background=this.checked?'var(--teal-lt)':'transparent'"
              style="margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex-shrink:0" />
       <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.02em">${ind.ce}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.02em">${ind.ce}</div>
         <div style="font-size:13px;color:var(--text);line-height:1.4;margin-top:2px">${ind.texto}</div>
       </div>
     </label>`;
@@ -3045,7 +3166,7 @@ function renderActCritList(selectedCrits) {
              onchange="updateActCritCount();this.parentElement.style.background=this.checked?'var(--teal-lt)':'transparent'"
              style="margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex-shrink:0" />
       <div style="flex:1;min-width:0">
-        <div style="font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.02em">${ind.ce}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.02em">${ind.ce}</div>
         <div style="font-size:13px;color:var(--text);line-height:1.4;margin-top:2px">${ind.texto}</div>
       </div>
     </label>`;
@@ -3204,7 +3325,7 @@ function renderExamenesConfig() {
   const modId = S._configModId;
   // El editor necesita la clase y el módulo abiertos (se llega desde la lista de alumnos)
   if (!S.claseId || modId !== S.moduloId) {
-    el.innerHTML = `<div class="ind-aviso">Para preparar los exámenes, entra en el módulo desde su clase y abre ⚙ desde la lista de alumnos.</div>`;
+    el.innerHTML = `<div class="ind-aviso">Para preparar los exámenes, entra en el módulo desde su clase y abre <i data-ico="ajustes"></i> desde la lista de alumnos.</div>`;
     return;
   }
   const exs = examenesModulo(modId);
@@ -3215,14 +3336,14 @@ function renderExamenesConfig() {
       const hechos = alus.filter(a => esNota(ex.notas[a.id])).length;
       const nCrits = critsExamen(ex, modId).length, nInds = (ex.inds || []).length;
       return `<div class="config-act-item" style="cursor:pointer" onclick="configAbrirExamen('${ex.id}')">
-        <div class="config-act-num" title="${ex.obligatoria ? 'Obligatorio' : ''}">${ex.obligatoria ? '🔒' : i + 1}</div>
+        <div class="config-act-num" title="${ex.obligatoria ? 'Obligatorio' : ''}">${ex.obligatoria ? '<i data-ico="candado"></i>' : i + 1}</div>
         <div class="config-act-name">
           <div>${escHTML(ex.nombre || 'Examen sin nombre')}</div>
-          <div style="font-size:12px;color:var(--muted);font-weight:400;margin-top:2px">${fmtFecha(ex.fecha)} · ${nInds ? `${nInds} indicador(es)` : nCrits ? `${nCrits} criterio(s)` : 'toda la teoría'} · ${hechos} de ${alus.length} con nota</div>
+          <div style="font-size:13px;color:var(--muted);font-weight:400;margin-top:2px">${fmtFecha(ex.fecha)} · ${nInds ? `${nInds} indicador(es)` : nCrits ? `${nCrits} criterio(s)` : 'toda la teoría'} · ${hechos} de ${alus.length} con nota</div>
         </div>
         <span class="item-arrow">›</span>
       </div>`;
-    }).join('') : `<div class="empty"><div class="empty-icon">✏</div><p>No hay exámenes preparados. Puedes crearlos con antelación (fecha prevista y criterios) y poner las notas el día del examen.</p></div>`}</div>
+    }).join('') : `<div class="empty"><div class="empty-icon"><i data-ico="lapiz"></i></div><p>No hay exámenes preparados. Puedes crearlos con antelación (fecha prevista y criterios) y poner las notas el día del examen.</p></div>`}</div>
     <button class="add-act-btn" onclick="configNuevoExamen()" style="margin-top:12px">＋ Añadir examen</button>`;
 }
 function configAbrirExamen(id) {
@@ -3251,7 +3372,7 @@ function renderIndicadoresConfig() {
   const propia = !!S.settings.indicadores?.[modId];
   const hayPropuesta = !!INDICADORES_PROPUESTOS[modId];
   const aviso = (faltan, queTipo) => !lista.length ? '' : `<div class="ind-aviso ${faltan.length ? 'mal' : 'bien'}">${faltan.length
-      ? `⚠ ${faltan.length} criterio(s) de ${queTipo} sin ningún indicador: ${faltan.map(c => c.ce).join(', ')}`
+      ? `<i data-ico="alerta"></i> ${faltan.length} criterio(s) de ${queTipo} sin ningún indicador: ${faltan.map(c => c.ce).join(', ')}`
       : `✓ Todos los criterios de ${queTipo} tienen al menos un indicador`}</div>`;
   const etiquetas = { nota:'0-10', sino:'Sí/No', info:'Info' };
   const fila = (ind, i) => `
@@ -3260,7 +3381,7 @@ function renderIndicadoresConfig() {
       <div style="flex:1;min-width:0">
         <div class="ind-item-texto">${escHTML(ind.texto)}</div>
         <div class="ind-crits">${ind.modo === 'info' ? 'No cuenta para la nota'
-          : critsDeIndicador(ind, modId).map(ceDe).filter(Boolean).join(' · ') || '⚠ sin criterios activos'}</div>
+          : critsDeIndicador(ind, modId).map(ceDe).filter(Boolean).join(' · ') || '<i data-ico="alerta"></i> sin criterios activos'}</div>
       </div>
       <span class="item-arrow">›</span>
     </div>`;
@@ -3280,10 +3401,10 @@ function renderIndicadoresConfig() {
 
   // Títulos con el recuento (el bloque de prácticas está plegado: avisa aunque esté cerrado)
   document.getElementById('config-ind-label').textContent =
-    `${deP.length} frase(s) de 0 a 10, para prácticas y exámenes${deP.length && faltanP.length ? ` · ⚠ ${faltanP.length} criterio(s) sin indicador` : ''} · toca para ver y editar`;
+    `${deP.length} frase(s) de 0 a 10, para prácticas y exámenes${deP.length && faltanP.length ? ` · ${faltanP.length} criterio(s) sin indicador` : ''} · toca para ver y editar`;
   const nInfo = deO.filter(x => x.ind.modo === 'info').length;
   document.getElementById('config-obs-sub').textContent = (deO.length ? `${deO.length} frase(s): ${deO.length - nInfo} Sí / No${nInfo ? ` · ${nInfo} informativa(s)` : ''}` : 'Usa los criterios de actitud')
-    + (lista.length && faltanA.length ? ` · ⚠ ${faltanA.length} criterio(s) sin frase` : '') + ' · toca para ver y editar';
+    + (lista.length && faltanA.length ? ` · ${faltanA.length} criterio(s) sin frase` : '') + ' · toca para ver y editar';
 }
 
 function openIndicador(i, modoNuevo = 'nota') {
@@ -3326,9 +3447,9 @@ function saveIndicador() {
   const modId = S._configModId;
   const texto = document.getElementById('ind-texto').value.trim();
   const modo = document.getElementById('ind-modo').value;
-  if (!texto) { showToast('⚠ Escribe la frase del indicador'); return; }
+  if (!texto) { showToast('Escribe la frase del indicador'); return; }
   const crits = modo === 'info' ? [] : [...S._indCrits];
-  if (modo !== 'info' && !crits.length) { showToast('⚠ Vincula al menos un criterio (o márcalo como informativo)'); return; }
+  if (modo !== 'info' && !crits.length) { showToast('Vincula al menos un criterio (o márcalo como informativo)'); return; }
   const lista = getIndicadores(modId).map(i => ({ ...i, crits: [...(i.crits || [])] }));
   if (S._editInd === null) lista.push({ id: 'IND_' + Date.now().toString(36), modo, texto, crits });
   else lista[S._editInd] = { ...lista[S._editInd], modo, texto, crits };
@@ -3420,9 +3541,9 @@ function filaAlumnoHTML(a) {
   const { practicas: pr, examenes: ex, obs } = pendientesAlumno(key, S.moduloId);
   const chip = (cls, texto, titulo) => `<span class="alu-chip ${cls}" title="${titulo}">${texto}</span>`;
   const chips = [
-    pr.total ? chip(pr.hechas === pr.total ? 'ok' : 'pend', `📋 ${pr.hechas}/${pr.total} prácticas`, `Prácticas evaluadas: ${pr.hechas} de ${pr.total}`) : '',
-    ex.total ? chip(ex.hechos === ex.total ? 'ok' : 'pend', `✏ ${ex.hechos}/${ex.total} exámenes`, `Exámenes hechos: ${ex.hechos} de ${ex.total}`) : '',
-    ev.partes.a && obs.evaluacion ? chip(obs.n ? 'ok' : 'mal', `👁 ${obs.n} obs. ${abreviaEval(obs.evaluacion)}`,
+    pr.total ? chip(pr.hechas === pr.total ? 'ok' : 'pend', `<i data-ico="lista"></i> ${pr.hechas}/${pr.total} prácticas`, `Prácticas evaluadas: ${pr.hechas} de ${pr.total}`) : '',
+    ex.total ? chip(ex.hechos === ex.total ? 'ok' : 'pend', `<i data-ico="lapiz"></i> ${ex.hechos}/${ex.total} exámenes`, `Exámenes hechos: ${ex.hechos} de ${ex.total}`) : '',
+    ev.partes.a && obs.evaluacion ? chip(obs.n ? 'ok' : 'mal', `<i data-ico="ojo"></i> ${obs.n} obs. ${abreviaEval(obs.evaluacion)}`,
       obs.n ? `Observaciones en la ${obs.evaluacion.toLowerCase()}: ${obs.n}` : `Sin observaciones en la ${obs.evaluacion.toLowerCase()}: hace falta al menos una`) : '',
   ].filter(Boolean).join('');
   const entregas = chips ? `<div class="alu-entregas">${chips}</div>` : '';
@@ -3436,7 +3557,7 @@ function filaAlumnoHTML(a) {
       <div class="alu-partes">${partes}${cierre ? `<span class="alu-tendencia ${tendencia}" title="Nota cerrada en la ${cierre.nombre.toLowerCase()} (${fechaCorta(cierre.fecha)})">${({ sube:'↑', baja:'↓', igual:'=' })[tendencia] || ''} ${abreviaEval(cierre.nombre)}: ${cierre.nota ?? '—'}</span>` : ''}</div>
       ${entregas}
     </div>
-    <div class="alu-nota ${est}" title="${tituloNota}">${ev.nota === null ? '—' : ev.nota}${motivo ? `<small>${motivo}</small>` : est === 'prov' ? `<small>${falta}</small><i class="alu-nota-aviso">⚠</i>` : ''}</div>
+    <div class="alu-nota ${est}" title="${tituloNota}">${ev.nota === null ? '—' : ev.nota}${motivo ? `<small>${motivo}</small>` : est === 'prov' ? `<small>${falta}</small><i class="alu-nota-aviso"><i data-ico="alerta"></i></i>` : ''}</div>
   </div>`;
 }
 
@@ -3521,7 +3642,7 @@ function renderAlumnos() {
     const paso = (hecho, num, texto, boton) => `<div class="paso ${hecho?'hecho':''}">
       <span class="paso-num">${hecho?'✓':num}</span><span class="paso-txt">${texto}</span>${hecho?'':boton}</div>`;
     pasos.innerHTML = `<div class="paso-tit">Primeros pasos en este módulo</div>
-      ${paso(defs.length, 1, 'Define las prácticas y qué criterios evalúa cada una', '<button onclick="openConfig()">⚙ Definir</button>')}
+      ${paso(defs.length, 1, 'Define las prácticas y qué criterios evalúa cada una', '<button onclick="openConfig()"><i data-ico="ajustes"></i> Definir</button>')}
       ${paso(alus.length, 2, 'Añade a tus alumnos', '<button onclick="openAddAlumno()">＋ Añadir</button>')}
       ${paso(false, 3, 'Evalúa a toda la clase (prácticas, observación y exámenes) o alumno por alumno', '')}`;
     pasos.style.display = '';
@@ -3584,7 +3705,7 @@ function cambiarVistaModulo(v) {
   const enEvaluar = document.getElementById('screen-clase-practica').classList.contains('active');
   if (v === 'evaluar') {
     if (!enEvaluar) openClasePractica();
-    else { S._cpIdx = null; S._cpExamen = null; S._cpObs = false; renderClasePractica(); } // vuelve al menú de evaluar
+    else { S._cpIdx = null; S._cpExamen = null; S._cpObs = false; S._cadena = null; renderClasePractica(); } // vuelve al menú de evaluar
     pintarNavModulo(); window.scrollTo(0, 0); return;
   }
   S._vistaModulo = v;
@@ -3725,9 +3846,19 @@ function updateHeader() {
   const rasMal = ev.motivos.filter(m => m.startsWith('RA'));
   const partesMal = ev.motivos.filter(m => !m.startsWith('RA'));
   const resumenMotivos = [...(rasMal.length > 2 ? [`${rasMal.length} RA`] : rasMal), ...partesMal].join(', ');
+  // Lo que le falta, como botones que llevan a su pestaña
+  const pend = pendientesAlumno(key);
+  const faltaP = pend.practicas.total - pend.practicas.hechas, faltaE = pend.examenes.total - pend.examenes.hechos;
+  const faltaObs = pend.obs.evaluacion && !pend.obs.n;
+  const botonFalta = (tab, ico, txt) => `<button class="stu-falta" onclick="irFaltaAlumno('${tab}')">${ico} ${txt} ›</button>`;
+  const faltas = [
+    faltaP > 0 && botonFalta('rubrica', '<i data-ico="llave"></i>', `${faltaP} ${faltaP === 1 ? 'práctica' : 'prácticas'} sin nota`),
+    faltaObs && botonFalta('observacion', '<i data-ico="ojo"></i>', `Sin observar en la ${abreviaEval(pend.obs.evaluacion)}`.replace('la Final', 'la final')),
+    faltaE > 0 && botonFalta('escrita', '<i data-ico="lapiz"></i>', `${faltaE} ${faltaE === 1 ? 'examen' : 'exámenes'} sin nota`),
+  ].filter(Boolean);
   const estado = g === null ? 'Sin evaluar todavía'
-    : ev.motivos.length ? `⚠ No supera: ${resumenMotivos}`
-    : ev.provisional ? `⚠ No aprobado todavía · falta evaluar: ${ev.faltan.join(', ')}`
+    : ev.motivos.length ? `<i data-ico="alerta"></i> No supera: ${resumenMotivos}`
+    : ev.provisional ? (faltas.length ? '<i data-ico="alerta"></i> No aprobado todavía: le falta' : `<i data-ico="alerta"></i> No aprobado todavía · falta evaluar: ${ev.faltan.join(', ')}`)
     : '✓ Todas las partes evaluadas';
   const pill = (letra, v) => `<span class="score-pill"><span class="label">${letra}</span><span class="val" style="color:${scoreColor(v)}">${scoreLabel(v)}</span></span>`;
   // Detalle por RA: su nota y de dónde sale, agrupando sus criterios por los instrumentos que los han evaluado.
@@ -3758,9 +3889,9 @@ function updateHeader() {
   const est = estadoNota(ev);
   document.getElementById('stuHeader').innerHTML=`
     <div class="stu-top">
-      <div class="stu-avatar" onclick="triggerStuPhoto('${a.id}')" title="Poner foto">
-        ${photo?`<img src="${photo}" alt="">`:ICONO_ESTUDIANTE}
-        <div class="stu-avatar-edit">📷</div>
+      <div class="stu-avatar" onclick="triggerStuPhoto('${a.id}')" title="Poner foto" style="${photo ? '' : avatarColor(a)}">
+        ${photo?`<img src="${photo}" alt="">`:`<span class="stu-iniciales">${iniciales(a)}</span>`}
+        <div class="stu-avatar-edit"><i data-ico="camara"></i></div>
       </div>
       <div class="stu-info">
         <div class="stu-info-tit">${evaluacionEnCurso() ? `Nota en curso · ${evaluacionEnCurso()}` : 'Nota del módulo'}</div>
@@ -3768,6 +3899,7 @@ function updateHeader() {
       </div>
       <div class="alu-nota stu-nota ${est}" title="${ev.notaExacta!==null?'Media ponderada de los RA: '+ev.notaExacta.toFixed(2):''}">${g!==null?g:'—'}</div>
     </div>
+    ${faltas.length ? `<div class="stu-faltas">${faltas.join('')}</div>` : ''}
     <details class="stu-detalle" ${S._detalleAbierto?'open':''} ontoggle="S._detalleAbierto=this.open">
       <summary>Ver detalle de la nota</summary>
       <div class="stu-detalle-body">
@@ -3784,11 +3916,17 @@ function updateHeader() {
           return info.length ? `<div class="stu-detalle-tit">Otros aspectos observados (no cuentan para la nota)</div>
             ${info.map(r => `<div class="stu-detalle-nota">${r.si === r.total ? '✓' : r.si === 0 ? '✗' : '◐'} ${escHTML(r.texto)} · Sí en ${r.si} de ${r.total}</div>`).join('')}` : ''; })()}
         <div class="stu-acciones">
-          <button onclick="openEditAlumno('${a.id}')">✏ Editar alumno</button>
-          <button class="borrar" onclick="openDeleteAlumno('${a.id}')">🗑 Borrar alumno</button>
+          <button onclick="openEditAlumno('${a.id}')"><i data-ico="lapiz"></i> Editar alumno</button>
+          <button class="borrar" onclick="openDeleteAlumno('${a.id}')"><i data-ico="papelera"></i> Borrar alumno</button>
         </div>
       </div>
     </details>`;
+}
+// Desde los botones de "le falta" de la cabecera: abre la pestaña y baja hasta ella
+function irFaltaAlumno(tab) {
+  switchTab(tab);
+  const tabs = document.querySelector('#screen-alumno .tabs');
+  if (tabs) window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
 }
 function switchTab(tab) {
   S.curTab=tab;
@@ -3853,18 +3991,21 @@ function actCardHTML(act, ai) {
       ${imagenPractica(act.nombre) ? `<div style="padding:12px 16px 0">${botonVerPractica(`verImagenDeAct(${ai})`, imagenPractica(act.nombre))}</div>` : ''}
       <div class="act-photo-zone ${act.photo?'':'vacia'}" onclick="triggerActPhoto(${ai})">
         ${act.photo
-          ?`<img src="${act.photo}" alt="pieza"><div class="act-photo-overlay" style="display:flex;align-items:center;justify-content:center">📷 Cambiar foto</div>`
-          :`<div class="act-photo-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span style="font-size:36px">📸</span><span>Añadir foto de la pieza</span></div>`}
+          ?`<img src="${act.photo}" alt="pieza"><div class="act-photo-overlay" style="display:flex;align-items:center;justify-content:center"><i data-ico="camara"></i> Cambiar foto</div>`
+          :`<div class="act-photo-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span style="font-size:36px"><i data-ico="camara"></i></span><span>Añadir foto de la pieza</span></div>`}
         <input type="file" id="paf-${ai}" accept="image/*" capture="environment" style="display:none" onchange="handleActPhotoExist(this,${ai})" />
       </div>
       <div class="rapida-box">
         <div class="rapida-title">Nota de la práctica</div>
         ${botonesNota(esNota(act.rapida) ? act.rapida : null, v => `setRapida(${ai},${v})`,
           { quitar: esNota(act.rapida) ? `setRapida(${ai},null)` : null })}
-        <div class="rapida-hint">Se aplica a todos los ${porInd ? 'indicadores' : 'criterios'} de la práctica. Si alguno destaca o falla, ajústalo abajo${ajustados?` · <strong>${ajustados} ajustado(s) a mano</strong>`:''}.</div>
+        <div class="rapida-hint">Se aplica a todos los ${porInd ? 'indicadores' : 'criterios'} de la práctica. Si alguno destaca o falla, ajústalo en «Ajustar» más abajo.</div>
         ${LEYENDA_FRANJAS}
         ${esNota(act.rapida) ? `<button class="btn-guardar" onclick="guardarPracticaAlumno(${ai})">✓ Guardar práctica</button>` : ''}
       </div>
+      <details class="ajuste-crit" ${!esNota(act.rapida) && scored ? 'open' : ''}>
+      <summary><span>Ajustar ${porInd ? 'indicador a indicador' : 'criterio a criterio'}</span>
+        <small>${totalCrits} ${porInd ? 'indicadores' : 'criterios'}${ajustados ? ` · <b>${ajustados} ajustado${ajustados === 1 ? '' : 's'} a mano</b>` : ''}</small></summary>
       <div style="padding:8px 16px 4px"><div class="prog-wrap"><div class="prog-bar" style="width:${pct}%;background:var(--teal)"></div></div></div>
       <div class="ind-list">
         ${filas.map(f=>{
@@ -3874,7 +4015,7 @@ function actCardHTML(act, ai) {
         <div class="ind-row" style="${efectiva!==null?'':'opacity:0.6'}">
           <div class="ind-label">${porInd
             ? `${escHTML(f.texto)}<div class="ind-crits">→ ${f.etiqueta}</div>`
-            : `<span class="ce-tag">${f.etiqueta}</span>${f.texto}`}${efectiva!==null?'':' <span style=\"font-size:11px;color:var(--muted);font-style:italic\">(no computa)</span>'}</div>
+            : `<span class="ce-tag">${f.etiqueta}</span>${f.texto}`}${efectiva!==null?'':' <span style=\"font-size:13px;color:var(--muted);font-style:italic\">(no computa)</span>'}</div>
           ${botonesNota(efectiva, v => `setScore(${ai},'${f.id}',${v})`, {
             heredada: !propia,
             quitar: propia ? `setScore(${ai},'${f.id}',null)` : null,
@@ -3882,7 +4023,8 @@ function actCardHTML(act, ai) {
         </div>`; }).join('')}
       </div>
       <button class="btn-guardar" onclick="guardarPracticaAlumno(${ai})">✓ Guardar práctica</button>
-      <button class="act-borrar" onclick="confirmDelAct(${ai})">🗑 Eliminar esta práctica</button>
+      </details>
+      <button class="act-borrar" onclick="confirmDelAct(${ai})"><i data-ico="papelera"></i> Eliminar esta práctica</button>
     </div>
   </div>`;
 }
@@ -3892,8 +4034,8 @@ function actCardHTML(act, ai) {
 function cabeceraPractica({ onclick, miniatura, verPlano, conFoto = false, nombre, meta, metaClase = '', derecha }) {
   return `<div class="act-head" onclick="${onclick}">
     <div class="act-thumb ${conFoto ? 'con-foto' : ''}" ${verPlano ? `onclick="event.stopPropagation();${verPlano}" title="Ver la práctica"` : conFoto ? 'title="Foto de la pieza del alumno"' : ''}>
-      ${miniatura ? `<img src="${miniatura}" alt="" />` : '<span>📋</span>'}
-      ${conFoto ? '<i>📷</i>' : verPlano ? '<i>⤢</i>' : ''}
+      ${miniatura ? `<img src="${miniatura}" alt="" />` : '<span><i data-ico="lista"></i></span>'}
+      ${conFoto ? '<i><i data-ico="camara"></i></i>' : verPlano ? '<i>⤢</i>' : ''}
     </div>
     <div class="act-head-info">
       <div class="act-nombre">${escHTML(nombre)}</div>
@@ -3934,7 +4076,7 @@ function renderRubrica() {
 
   // Si hay prácticas predefinidas, mostrarlas todas (iniciadas o pendientes)
   if (defs.length) {
-    html += `<div class="section-subhead">📋 Prácticas del módulo</div>`;
+    html += `<div class="section-subhead"><i data-ico="lista"></i> Prácticas del módulo</div>`;
     defs.forEach((def, di) => {
       // Buscar si ya existe una actividad iniciada con ese nombre
       const ai = acts.findIndex(a => a.nombre === def.nombre);
@@ -3950,7 +4092,7 @@ function renderRubrica() {
           ${cabeceraPractica({
             onclick: `iniciarActividad(S.configActs[S.moduloId][${di}].nombre)`,
             miniatura: def.imagen, verPlano: def.imagen ? `verImagenDef(${di})` : '',
-            nombre: def.nombre, meta: `⏳ Pendiente · ${critInfo}`, metaClase: 'pend',
+            nombre: def.nombre, meta: `<i data-ico="reloj"></i> Pendiente · ${critInfo}`, metaClase: 'pend',
             derecha: `<span class="act-evaluar">Evaluar</span>`,
           })}
         </div>`;
@@ -3961,7 +4103,7 @@ function renderRubrica() {
     const defNames = defs.map(d=>d.nombre);
     const extras = acts.filter(a => !defNames.includes(a.nombre));
     if (extras.length) {
-      html+=`<div class="section-subhead">✏ Prácticas adicionales</div>`;
+      html+=`<div class="section-subhead"><i data-ico="lapiz"></i> Prácticas adicionales</div>`;
       extras.forEach(act => {
         const ai = acts.indexOf(act);
         html+=actCardHTML(act, ai);
@@ -3975,8 +4117,8 @@ function renderRubrica() {
     // Sin predefinidas: flujo original
     if (!acts.length) {
       html+=`<div class="card empty">
-        <div class="empty-icon">📦</div>
-        <p>No hay prácticas evaluadas.<br>Pulsa <strong>Añadir práctica</strong> para empezar,<br>o define prácticas en <strong>⚙ Configurar</strong>.</p>
+        <div class="empty-icon"><i data-ico="caja"></i></div>
+        <p>No hay prácticas evaluadas.<br>Pulsa <strong>Añadir práctica</strong> para empezar,<br>o define prácticas en <strong><i data-ico="ajustes"></i> Configurar</strong>.</p>
       </div>`;
     } else {
       acts.forEach((act,ai)=>{
@@ -4067,12 +4209,12 @@ function handlePhotoAct(input) {
 function createActividad() {
   const nombre=document.getElementById('new-act-name').value.trim();
   const fecha=document.getElementById('new-act-date').value;
-  if (!nombre) { showToast('⚠ Escribe un nombre'); return; }
+  if (!nombre) { showToast('Escribe un nombre'); return; }
 
   // Recoger lo seleccionado: indicadores (si el módulo los tiene) o criterios P
   const sel = Array.from(document.querySelectorAll('.act-crit-check:checked'))
     .map(cb => cb.getAttribute('data-id'));
-  if (!sel.length) { showToast('⚠ Elige al menos un ' + (usaIndicadores() ? 'indicador' : 'criterio')); return; }
+  if (!sel.length) { showToast('Elige al menos un ' + (usaIndicadores() ? 'indicador' : 'criterio')); return; }
   const queEvalua = usaIndicadores() ? { inds: sel, crits: null } : { crits: sel };
 
   const key=akey();
@@ -4140,8 +4282,8 @@ function renderObs() {
   const filas = filasObservacion();
   // Sin nada que observar (p. ej. 3073 sin criterios de actitud ni indicadores)
   if (!filas.length) {
-    document.getElementById('obs-content').innerHTML = `<div class="card empty"><div class="empty-icon">👁</div>
-      <p>Este módulo no tiene criterios de actitud ni indicadores de observación.<br>Puedes crear indicadores en <strong>⚙ Configurar</strong>.</p></div>`;
+    document.getElementById('obs-content').innerHTML = `<div class="card empty"><div class="empty-icon"><i data-ico="ojo"></i></div>
+      <p>Este módulo no tiene criterios de actitud ni indicadores de observación.<br>Puedes crear indicadores en <strong><i data-ico="ajustes"></i> Configurar</strong>.</p></div>`;
     return;
   }
   const sessions=Object.keys(S.observaciones).filter(k=>k.startsWith(key+'_')).sort().reverse();
@@ -4160,14 +4302,14 @@ function renderObs() {
     html+=`<div class="obs-session">
       <div class="obs-session-header">
         <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
-          <span class="obs-session-date-icon">📅</span>
+          <span class="obs-session-date-icon"><i data-ico="calendario"></i></span>
           <input type="date" value="${date}" class="obs-session-date-input"
                  onchange="changeObsDate('${sk}',this.value)" />
           <span class="obs-session-date-label">${fmtFecha(date)}</span>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
           ${ss!==null?`<span class="obs-session-score" style="color:${scoreColor(ss)}">${ss}/10</span>`:''}
-          <button class="examen-del-btn" onclick="confirmDelObsSession('${sk}')" title="Eliminar sesión">🗑</button>
+          <button class="examen-del-btn" onclick="confirmDelObsSession('${sk}')" title="Eliminar sesión"><i data-ico="papelera"></i></button>
         </div>
       </div>
       ${filas.map(f=>`
@@ -4183,7 +4325,7 @@ function renderObs() {
       <div style="padding:12px 16px 14px"><button class="btn-guardar" style="margin:0" onclick="guardarObsAlumno('${sk}')">✓ Guardar observación</button></div>
     </div>`;
   });
-  if (!sessions.length) html+=`<div class="card empty"><div class="empty-icon">👁</div><p>No hay sesiones de observación todavía.</p></div>`;
+  if (!sessions.length) html+=`<div class="card empty"><div class="empty-icon"><i data-ico="ojo"></i></div><p>No hay sesiones de observación todavía.</p></div>`;
   html+=`<button class="add-act-btn" onclick="openModal('modal-obs');document.getElementById('new-obs-date').value=today()">＋ Nueva sesión de observación</button>`;
   document.getElementById('obs-content').innerHTML=html;
 }
@@ -4230,7 +4372,7 @@ function setObs(sk,indId,val,btn) {
 }
 function createObsSession() {
   const date=document.getElementById('new-obs-date').value;
-  if (!date){showToast('⚠ Selecciona una fecha');return;}
+  if (!date){showToast('Selecciona una fecha');return;}
   const sk=`${akey()}_${date}`;
   if (!S.observaciones[sk]) S.observaciones[sk]={};
   scheduleSave();
@@ -4264,8 +4406,8 @@ function renderEscrita() {
   let html = '';
 
   if (!pruebas.length && !deClase.length) {
-    html += `<div class="card empty"><div class="empty-icon">✏</div>
-      <p>No hay exámenes todavía.<br>Lo más rápido: créalo una vez en <strong>📋 Evaluar a toda la clase</strong> y pon la nota de todos.<br>
+    html += `<div class="card empty"><div class="empty-icon"><i data-ico="lapiz"></i></div>
+      <p>No hay exámenes todavía.<br>Lo más rápido: créalo una vez en <strong><i data-ico="lista"></i> Evaluar a toda la clase</strong> y pon la nota de todos.<br>
       Para un examen solo de este alumno, pulsa <strong>＋ Añadir examen</strong>.</p></div>`;
   }
 
@@ -4276,7 +4418,7 @@ function renderEscrita() {
       <div class="examen-header">
         <div class="examen-clase-tit">${escHTML(ex.nombre || 'Examen sin nombre')}</div>
         <div class="examen-title-row">
-          <span class="examen-clase-info">👥 Examen de toda la clase · ${fmtFecha(ex.fecha)}${ex.obligatoria ? ' · 🔒 obligatorio' : ''}</span>
+          <span class="examen-clase-info"><i data-ico="grupo"></i> Examen de toda la clase · ${fmtFecha(ex.fecha)}${ex.obligatoria ? ' · <i data-ico="candado"></i> obligatorio' : ''}</span>
           <label class="examen-nota-wrap">Nota
             <input type="number" class="examen-nota-input" min="0" max="10" step="0.25" inputmode="decimal"
                    value="${nota ?? ''}" placeholder="—" style="color:${nota !== null ? scoreColor(nota) : 'inherit'}"
@@ -4284,9 +4426,9 @@ function renderEscrita() {
             <span>/10</span>
           </label>
         </div>
-        ${ex.obligatoria && nota !== null && nota < 5 ? `<div class="examen-aviso">⛔ No superado: el alumno no puede aprobar el módulo hasta superarlo.</div>` : ''}
-        ${ex.obligatoria && nota === null ? `<div class="examen-aviso pendiente">⏳ Pendiente de nota.</div>` : ''}
-        <div class="examen-clase-nota">Nombre, fecha y criterios se cambian en 📋 Evaluar a toda la clase.</div>
+        ${ex.obligatoria && nota !== null && nota < 5 ? `<div class="examen-aviso"><i data-ico="prohibido"></i> No superado: el alumno no puede aprobar el módulo hasta superarlo.</div>` : ''}
+        ${ex.obligatoria && nota === null ? `<div class="examen-aviso pendiente"><i data-ico="reloj"></i> Pendiente de nota.</div>` : ''}
+        <div class="examen-clase-nota">Nombre, fecha y criterios se cambian en <i data-ico="lista"></i> Evaluar a toda la clase.</div>
       </div>
     </div>`;
   });
@@ -4299,7 +4441,7 @@ function renderEscrita() {
         <div style="display:flex;gap:8px;align-items:center">
           <input type="text" class="examen-nombre" value="${escHTML(p.nombre || '')}" placeholder="Examen ${i+1} · escribe el nombre (p. ej. Prueba de seguridad)"
                  maxlength="80" onchange="setPruebaCampo(${i},'nombre',this.value.trim())" />
-          <button class="examen-del-btn" onclick="deletePrueba(${i})" title="Eliminar">🗑</button>
+          <button class="examen-del-btn" onclick="deletePrueba(${i})" title="Eliminar"><i data-ico="papelera"></i></button>
         </div>
         <div class="examen-title-row">
           <input type="date" value="${p.fecha}" class="examen-date" onchange="setPruebaCampo(${i},'fecha',this.value)" />
@@ -4312,10 +4454,10 @@ function renderEscrita() {
         </div>
         <label class="examen-obligatoria">
           <input type="checkbox" ${p.obligatoria?'checked':''} onchange="setPruebaCampo(${i},'obligatoria',this.checked)" />
-          <span>🔒 <strong>Obligatoria:</strong> hay que aprobarla (5 o más) para superar el módulo</span>
+          <span><i data-ico="candado"></i> <strong>Obligatoria:</strong> hay que aprobarla (5 o más) para superar el módulo</span>
         </label>
-        ${p.obligatoria && tieneNota && p.nota < 5 ? `<div class="examen-aviso">⛔ No superada: el alumno no puede aprobar el módulo hasta superarla.</div>` : ''}
-        ${p.obligatoria && !tieneNota ? `<div class="examen-aviso pendiente">⏳ Pendiente de nota.</div>` : ''}
+        ${p.obligatoria && tieneNota && p.nota < 5 ? `<div class="examen-aviso"><i data-ico="prohibido"></i> No superada: el alumno no puede aprobar el módulo hasta superarla.</div>` : ''}
+        ${p.obligatoria && !tieneNota ? `<div class="examen-aviso pendiente"><i data-ico="reloj"></i> Pendiente de nota.</div>` : ''}
       </div>
       ${queEvaluaExamenHTML(p, `p${i}`, {
         ind: id => `togglePruebaInd(${i},'${id}',this.checked)`,
@@ -4546,7 +4688,7 @@ function cpObsTodos(val) {
 function renderObsClase(el, alus) {
   const filas = filasObservacion();
   if (!filas.length) {
-    el.innerHTML = `<div class="card empty"><div class="empty-icon">👁</div><p>Este módulo no tiene criterios de actitud ni indicadores de observación.</p></div>
+    el.innerHTML = `<div class="card empty"><div class="empty-icon"><i data-ico="ojo"></i></div><p>Este módulo no tiene criterios de actitud ni indicadores de observación.</p></div>
       <button class="add-act-btn" onclick="cpElegir(null)">Volver</button>`;
     return;
   }
@@ -4647,7 +4789,7 @@ function cpxGuardarDef() {
   const ex = cpExamen();
   if (!ex) return;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  if (!ex.nombre) { showToast('⚠ Escribe el nombre del examen'); document.getElementById('cpx-nombre')?.focus(); return; }
+  if (!ex.nombre) { showToast('Escribe el nombre del examen'); document.getElementById('cpx-nombre')?.focus(); return; }
   guardarYa(`✓ Examen «» guardado`);
   if (navHistory[navHistory.length - 2] === 'screen-config') { goBack(); return; }
   S._queEvaluaAbierto && (S._queEvaluaAbierto.clase = false);
@@ -4699,7 +4841,7 @@ function renderExamenClase(el, alus) {
         <div style="display:flex;gap:8px;align-items:center">
           <input type="text" id="cpx-nombre" class="examen-nombre" value="${escHTML(ex.nombre || '')}" placeholder="Nombre del examen (p. ej. Prueba de seguridad)"
                  maxlength="80" onchange="cpxCampo('nombre',this.value.trim())" />
-          <button class="examen-del-btn" onclick="cpxBorrar()" title="Eliminar examen">🗑</button>
+          <button class="examen-del-btn" onclick="cpxBorrar()" title="Eliminar examen"><i data-ico="papelera"></i></button>
         </div>
         <div class="examen-title-row">
           <input type="date" value="${ex.fecha}" class="examen-date" onchange="cpxCampo('fecha',this.value||today())" />
@@ -4707,7 +4849,7 @@ function renderExamenClase(el, alus) {
         </div>
         <label class="examen-obligatoria">
           <input type="checkbox" ${ex.obligatoria?'checked':''} onchange="cpxCampo('obligatoria',this.checked)" />
-          <span>🔒 <strong>Obligatorio:</strong> hay que aprobarlo (5 o más) para superar el módulo</span>
+          <span><i data-ico="candado"></i> <strong>Obligatorio:</strong> hay que aprobarlo (5 o más) para superar el módulo</span>
         </label>
       </div>
       ${queEvaluaExamenHTML(ex, 'clase', {
@@ -4764,21 +4906,21 @@ function renderConfig(){
           : `<div class="config-act-num">${i+1}</div>`}
         <div class="config-act-name">
           <div>${a.nombre}</div>
-          <div style="font-size:12px;color:var(--muted);font-weight:400;margin-top:2px">${resumen} · toca para editar</div>
+          <div style="font-size:13px;color:var(--muted);font-weight:400;margin-top:2px">${resumen} · toca para editar</div>
         </div>
         <button class="config-act-del" onclick="event.stopPropagation();deleteConfigAct(${i})">✕</button>
       </div>`;
       }).join('')
-    : `<div class="empty"><div class="empty-icon">📋</div><p>No hay prácticas definidas aún para este módulo.</p></div>`;
+    : `<div class="empty"><div class="empty-icon"><i data-ico="lista"></i></div><p>No hay prácticas definidas aún para este módulo.</p></div>`;
 }
 function saveConfigAct(){
   const nombre = document.getElementById('config-act-name').value.trim();
-  if (!nombre) { showToast('⚠ Escribe un nombre'); return; }
+  if (!nombre) { showToast('Escribe un nombre'); return; }
 
   // Recoger lo seleccionado: indicadores (si el módulo los tiene) o criterios P
   const sel = Array.from(document.querySelectorAll('.config-crit-check:checked'))
     .map(cb => cb.getAttribute('data-id'));
-  if (!sel.length) { showToast('⚠ Elige al menos un ' + (usaIndicadores() ? 'indicador' : 'criterio')); return; }
+  if (!sel.length) { showToast('Elige al menos un ' + (usaIndicadores() ? 'indicador' : 'criterio')); return; }
   const queEvalua = usaIndicadores() ? { inds: sel, crits: null } : { crits: sel };
 
   const mid = S._configModId;
@@ -4831,7 +4973,7 @@ function openEditAlumno(id) {
 function saveAlumno() {
   const nombre = document.getElementById('alu-nombre').value.trim();
   const apellidos = document.getElementById('alu-apellidos').value.trim();
-  if (!nombre || !apellidos) { showToast('⚠ Rellena nombre y apellidos'); return; }
+  if (!nombre || !apellidos) { showToast('Rellena nombre y apellidos'); return; }
   if (!S.alumnos[S.claseId]) S.alumnos[S.claseId] = [];
 
   if (S._editAluId) {
@@ -5102,7 +5244,7 @@ function generarPDF(observaciones = '') {
     doc.setFont('helvetica','bold');
     doc.setFontSize(9);
     doc.setTextColor(255,255,255);
-    doc.text('📸  PRÁCTICAS REALIZADAS', M+3, y+5);
+    doc.text(' PRÁCTICAS REALIZADAS', M+3, y+5);
     y += 10;
 
     // Grid 2 columnas con foto + info por práctica
@@ -5169,7 +5311,7 @@ function generarPDF(observaciones = '') {
     doc.setFont('helvetica','bold');
     doc.setFontSize(9);
     doc.setTextColor(255,255,255);
-    doc.text('📋  CRITERIOS PROCEDIMENTALES (P)', M+3, y+5);
+    doc.text(' CRITERIOS PROCEDIMENTALES (P)', M+3, y+5);
     y += 10;
 
     getIndP().forEach(ind => {
@@ -5226,7 +5368,7 @@ function generarPDF(observaciones = '') {
     doc.setFont('helvetica','bold');
     doc.setFontSize(9);
     doc.setTextColor(255,255,255);
-    doc.text('👁  CRITERIOS ACTITUDINALES (A)', M+3, y+5);
+    doc.text(' CRITERIOS ACTITUDINALES (A)', M+3, y+5);
     y += 10;
 
     getIndA().forEach(ind => {
@@ -5305,7 +5447,7 @@ function generarPDF(observaciones = '') {
     doc.setFont('helvetica','bold');
     doc.setFontSize(9);
     doc.setTextColor(255,255,255);
-    doc.text('✏  EXÁMENES Y PRUEBAS', M+3, y+5);
+    doc.text(' EXÁMENES Y PRUEBAS', M+3, y+5);
     y += 10;
 
     // Código "RAx-CEy" de cada criterio, sea del tipo que sea (un examen puede evaluar P, A o T)
@@ -5399,7 +5541,7 @@ function generarPDF(observaciones = '') {
     doc.setFont('helvetica','bold');
     doc.setFontSize(9);
     doc.setTextColor(255,255,255);
-    doc.text('📝  OBSERVACIONES DEL PROFESOR', M+3, y+5);
+    doc.text(' OBSERVACIONES DEL PROFESOR', M+3, y+5);
     y += 10;
 
     // Caja con el texto
@@ -5462,6 +5604,7 @@ function openClasePractica() {
   S._cpIdx = null;
   S._cpExamen = null;
   S._cpObs = false;
+  S._cadena = null;
   S._cpFecha = today();
   navigate('screen-clase-practica', 'Evaluar a toda la clase', getModulo().nombre);
   renderClasePractica();
@@ -5469,6 +5612,7 @@ function openClasePractica() {
 // Elige una práctica (o null para volver a la lista de prácticas y exámenes)
 function cpElegir(i) {
   S._cpIdx = i;
+  S._cadena = null;
   S._cpExamen = null;
   S._cpObs = false;
   renderClasePractica();
@@ -5483,30 +5627,40 @@ function renderClasePractica() {
   const def = cpDef();
 
   if (!alus.length) {
-    el.innerHTML = `<div class="card empty"><div class="empty-icon">👥</div><p>No hay alumnos en esta clase.</p></div>`;
+    el.innerHTML = `<div class="card empty"><div class="empty-icon"><i data-ico="grupo"></i></div><p>No hay alumnos en esta clase.</p></div>`;
     return;
   }
   if (S._cpObs) { renderObsClase(el, alus); return; }
   if (cpExamen()) { renderExamenClase(el, alus); return; }
+  if (def && S._cadena !== null && S._cadena !== undefined) { renderCadena(el, alus, def); return; }
   if (!def) {
     S._cpIdx = null;
     const practicas = !defs.length
       ? `<div class="card empty" style="padding:20px"><p>Aún no has definido prácticas en este módulo.</p></div>
-         <button class="add-act-btn" onclick="openConfig()">⚙ Definir prácticas</button>`
+         <button class="add-act-btn" onclick="openConfig()"><i data-ico="ajustes"></i> Definir prácticas</button>`
       : `<div class="card">${defs.map((d, i) => {
            const hechos = alus.filter(a => {
              const act = (S.actividades[`${a.id}_${S.moduloId}`] || []).find(x => x.nombre === d.nombre);
              return act && actScore(act) !== null;
            }).length;
-           return `<div class="card-list-item" onclick="cpElegir(${i})">
-             <div class="item-body"><h3>${escHTML(d.nombre)}</h3><p>${hechos} de ${alus.length} alumnos con nota</p></div>
+           // Tira con la pieza de cada alumno: su foto, sus iniciales si tiene nota sin foto, o un hueco si le falta
+           const actDe = a => (S.actividades[`${a.id}_${S.moduloId}`] || []).find(x => x.nombre === d.nombre);
+           const empezada = alus.some(a => { const x = actDe(a); return x && (x.photo || actScore(x) !== null); });
+           const tira = empezada ? `<div class="cp-tira">${alus.map(a => {
+               const x = actDe(a), conNota = x && actScore(x) !== null;
+               return x?.photo ? `<img src="${x.photo}" alt="" title="${escHTML(a.nombre)}" class="${conNota ? '' : 'sin-nota'}">`
+                 : `<span class="${conNota ? 'hecha' : 'falta'}" title="${escHTML(a.nombre)}">${iniciales(a)}</span>`;
+             }).join('')}</div>` : '';
+           return `<div class="card-list-item cp-prac-item" onclick="cpElegir(${i})">
+             ${d.imagen ? `<img class="cp-prac-plano" src="${d.imagen}" alt="">` : `<div class="cp-prac-plano vacio"><i data-ico="llave"></i></div>`}
+             <div class="item-body"><h3>${escHTML(d.nombre)}</h3><p>${hechos} de ${alus.length} alumnos con nota</p>${tira}</div>
              <span class="item-arrow">›</span></div>`;
          }).join('')}</div>`;
     const exs = examenesModulo();
     const examenes = exs.length ? `<div class="card">${exs.map(ex => {
         const hechos = alus.filter(a => esNota(ex.notas[a.id])).length;
         return `<div class="card-list-item" onclick="cpElegirExamen('${ex.id}')">
-          <div class="item-body"><h3>${escHTML(ex.nombre || 'Examen sin nombre')}${ex.obligatoria ? ' 🔒' : ''}</h3>
+          <div class="item-body"><h3>${escHTML(ex.nombre || 'Examen sin nombre')}${ex.obligatoria ? ' <i data-ico="candado"></i>' : ''}</h3>
             <p>${fmtFecha(ex.fecha)} · ${hechos} de ${alus.length} alumnos con nota</p></div>
           <span class="item-arrow">›</span></div>`;
       }).join('')}</div>` : '';
@@ -5514,7 +5668,7 @@ function renderClasePractica() {
     const ultimaObs = Object.keys(S.observaciones).filter(k => alus.some(a => k.startsWith(`${a.id}_${S.moduloId}_`)) && Object.keys(S.observaciones[k] || {}).length)
       .map(k => k.slice(k.lastIndexOf("_") + 1)).sort().pop();
     const observacion = `<div class="card"><div class="card-list-item" onclick="cpObsAbrir()">
-        <div class="item-body"><h3>👁 Observar a toda la clase</h3><p>${ultimaObs ? `Última sesión: ${fmtFecha(ultimaObs)}` : "Aún no hay sesiones de observación"}</p></div>
+        <div class="item-body"><h3><i data-ico="ojo"></i> Observar a toda la clase</h3><p>${ultimaObs ? `Última sesión: ${fmtFecha(ultimaObs)}` : "Aún no hay sesiones de observación"}</p></div>
         <span class="item-arrow">›</span></div></div>`;
     el.innerHTML = `<div class="section-label">Prácticas</div>${practicas}
       <div class="section-label" style="margin-top:8px">Observación de actitud</div>${observacion}
@@ -5525,7 +5679,13 @@ function renderClasePractica() {
 
   const nCrits = def.crits ? def.crits.filter(id => critActivo(id)).length : getIndP().length;
   const queEvalua = def.inds?.length ? `${def.inds.length} indicadores` : `${nCrits} criterios de práctica (P)`;
-  let html = `<div class="card cp-head">
+  const pendientesCad = alus.filter(a => { const act = cpPractica(a.id); return !act || actScore(act) === null; }).length;
+  let html = `<button class="cad-empezar" onclick="cadEmpezar()">
+      <span class="cad-empezar-ico"><i data-ico="camara"></i></span>
+      <span><b>Evaluar en cadena</b><small>${pendientesCad ? `Foto y nota, alumno por alumno · faltan ${pendientesCad}` : 'Todos tienen nota · repasar alumno por alumno'}</small></span>
+      <span class="cad-empezar-flecha">›</span>
+    </button>
+    <div class="card cp-head">
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
         <div><h3>${escHTML(def.nombre)}</h3><div class="cp-sub">${queEvalua}</div></div>
         <button class="examen-crit-mini-btn" onclick="cpElegir(null)">Cambiar</button>
@@ -5540,14 +5700,18 @@ function renderClasePractica() {
     </div>
     ${LEYENDA_FRANJAS}
     <div class="card">`;
-  alus.forEach(a => {
+  alus.forEach((a, idx) => {
     const act = cpPractica(a.id);
     const r = act && esNota(act.rapida) ? act.rapida : null;
+    // Miniatura de la pieza (o el plano en tenue si aún no hay foto); al tocarla se abre en cadena para hacer o repetir la foto
+    const mini = act?.photo ? `<img src="${act.photo}" alt="">`
+      : def.imagen ? `<img src="${def.imagen}" alt="" class="plano">` : '<span><i data-ico="camara"></i></span>';
     const s = act ? actScore(act) : null;
     const ajustados = act ? elementosPractica(act).filter(id => tieneAjuste(act, id)).length : 0;
     html += `<div class="cp-row">
       <div class="cp-name">
-        <div><strong>${escHTML(a.nombre)} ${escHTML(a.apellidos)}</strong><br>
+        <button class="cp-mini ${act?.photo ? '' : 'sin-foto'}" onclick="cadIr(${idx})" title="Foto de la pieza">${mini}</button>
+        <div class="cp-name-txt"><strong>${escHTML(a.nombre)} ${escHTML(a.apellidos)}</strong><br>
           <span>${s !== null ? `<b style="color:${scoreColor(s)}">${s}/10</b>` : 'sin nota'}${ajustados ? ` · ${ajustados} ajustado(s)` : ''}</span></div>
         <button class="cp-detalle" onclick="cpDetalle('${a.id}')" title="Ajustar criterio a criterio">›</button>
       </div>
@@ -5584,6 +5748,119 @@ function cpTodos(val) {
   renderClasePractica();
   showToast(`✓ ${val} para toda la clase`);
 }
+// ═══════════ EVALUAR EN CADENA ═══════════
+// Una práctica, un alumno cada vez: foto de la pieza, nota y pasa solo al siguiente que no tenga nota.
+// S._cadena = posición del alumno en la lista (orden por apellidos); 'fin' cuando no queda nadie.
+const cadSinNota = a => { const act = cpPractica(a.id); return !act || actScore(act) === null; };
+function cadEmpezar() {
+  const alus = alumnosClase();
+  const i = alus.findIndex(cadSinNota);
+  S._cadena = i >= 0 ? i : 0; // si ya están todos, se repasa desde el primero
+  renderClasePractica(); window.scrollTo(0, 0);
+}
+function cadSalir() { S._cadena = null; renderClasePractica(); window.scrollTo(0, 0); }
+function cadIr(i) {
+  const n = alumnosClase().length;
+  S._cadena = Math.max(0, Math.min(n - 1, i));
+  renderClasePractica(); window.scrollTo(0, 0);
+}
+// Siguiente alumno sin nota después del actual (dando la vuelta); si no queda ninguno, fin
+function cadSiguienteSinNota() {
+  const alus = alumnosClase(), n = alus.length;
+  for (let k = 1; k <= n; k++) {
+    const j = (S._cadena + k) % n;
+    if (cadSinNota(alus[j])) return j;
+  }
+  return 'fin';
+}
+function cadNota(v) {
+  const a = alumnosClase()[S._cadena];
+  if (!a) return;
+  cpSet(a.id, v, false);
+  haptic(12);
+  showToast(`✓ ${a.nombre}: ${v}`);
+  // Un instante para ver la nota marcada y pasa solo al siguiente
+  const marcado = document.querySelector(`.cad-notas .nota-btn:nth-child(${v + 1})`);
+  document.querySelectorAll('.cad-notas .nota-btn').forEach(b => b.classList.remove('active'));
+  marcado?.classList.add('active');
+  clearTimeout(S._cadTimer);
+  S._cadTimer = setTimeout(() => { S._cadena = cadSiguienteSinNota(); renderClasePractica(); window.scrollTo(0, 0); }, 450);
+}
+function cadQuitarNota() {
+  const a = alumnosClase()[S._cadena];
+  if (a) { cpSet(a.id, null, false); renderClasePractica(); }
+}
+function cadFoto(input) {
+  const a = alumnosClase()[S._cadena];
+  if (!input.files[0] || !a) return;
+  const r = new FileReader();
+  r.onload = e => compressImage(e.target.result, foto => {
+    const act = crearPractica(`${a.id}_${S.moduloId}`, cpDef().nombre, S._cpFecha);
+    act.photo = foto;
+    scheduleSave();
+    renderClasePractica();
+    showToast('✓ Foto guardada · ahora la nota');
+  });
+  r.readAsDataURL(input.files[0]);
+  input.value = '';
+}
+function renderCadena(el, alus, def) {
+  const total = alus.length;
+  const hechos = alus.filter(a => !cadSinNota(a)).length;
+  if (S._cadena === 'fin') {
+    el.innerHTML = `<div class="card cad-fin">
+        <div class="cad-fin-ico">✓</div>
+        <h3>Toda la clase tiene nota</h3>
+        <p>${escHTML(def.nombre)} · ${hechos} de ${total} alumnos</p>
+        <button class="btn-guardar" onclick="cadSalir()">Terminar</button>
+        <button class="add-act-btn" onclick="cadIr(0)">Repasar desde el primero</button>
+      </div>`;
+    return;
+  }
+  const a = alus[S._cadena];
+  const act = cpPractica(a.id);
+  const r = act && esNota(act.rapida) ? act.rapida : null;
+  const s = act ? actScore(act) : null;
+  const foto = act?.photo;
+  el.innerHTML = `
+    <div class="cad-top">
+      <button class="cad-salir" onclick="cadSalir()">✕ Terminar</button>
+      <span class="cad-prac">${escHTML(def.nombre)}</span>
+    </div>
+    <div class="cad-progreso"><i style="width:${Math.round(hechos / total * 100)}%"></i></div>
+    <div class="cad-cuenta">${hechos} de ${total} con nota</div>
+    <div class="card cad-tarjeta" id="cad-tarjeta">
+      <div class="cad-alumno">
+        <div class="alu-avatar cad-avatar" style="${S.stuPhotos[a.id] ? '' : avatarColor(a)}">${S.stuPhotos[a.id] ? `<img src="${S.stuPhotos[a.id]}" style="width:100%;height:100%;object-fit:cover">` : `<span>${iniciales(a)}</span>`}</div>
+        <div class="cad-nombre"><b>${escHTML(a.nombre)}</b><span>${escHTML(a.apellidos || '')}</span></div>
+        <div class="cad-pos">${S._cadena + 1}/${total}</div>
+      </div>
+      <label class="cad-foto ${foto ? 'con' : ''}">
+        ${foto ? `<img src="${foto}" alt="Foto de la pieza">` : def.imagen ? `<img src="${def.imagen}" class="cad-plano" alt="Plano">` : ''}
+        <span class="cad-foto-btn"><i data-ico="camara"></i> ${foto ? 'Repetir foto' : 'Foto de la pieza'}</span>
+        <input type="file" accept="image/*" capture="environment" style="display:none" onchange="cadFoto(this)" />
+      </label>
+      <div class="cad-nota-tit">Nota ${s !== null ? `<b style="color:${scoreColor(s)}">${s}/10</b>` : ''}</div>
+      <div class="cad-notas">${botonesNota(r, v => `cadNota(${v})`, { quitar: r !== null ? 'cadQuitarNota()' : null })}</div>
+      <button class="cad-ajustar" onclick="cpDetalle('${a.id}')">Ajustar criterio a criterio ›</button>
+    </div>
+    <div class="cad-nav">
+      <button onclick="cadIr(${S._cadena - 1})" ${S._cadena === 0 ? 'disabled' : ''}>‹ Anterior</button>
+      <button onclick="cadIr(${S._cadena + 1})" ${S._cadena === total - 1 ? 'disabled' : ''}>${r === null && !foto ? 'No la ha hecho ›' : 'Siguiente ›'}</button>
+    </div>
+    <div class="cad-ayuda">Al poner la nota pasa solo al siguiente sin nota. También puedes deslizar la tarjeta.</div>`;
+  // Deslizar la tarjeta: izquierda = siguiente, derecha = anterior
+  const t = document.getElementById('cad-tarjeta');
+  let x0 = null, y0 = null;
+  t.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  t.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) cadIr(S._cadena + (dx < 0 ? 1 : -1));
+  });
+}
+
 // Abre la ficha del alumno con esta práctica desplegada para ajustar criterios
 function cpDetalle(aluId) {
   const key = `${aluId}_${S.moduloId}`;
@@ -5650,7 +5927,7 @@ function renderResumen() {
   const el = document.getElementById('resumen-content');
 
   if (!data.length) {
-    el.innerHTML = `<div class="card empty" style="padding:36px"><div class="empty-icon">👥</div><p>No hay alumnos en esta clase.<br>Añade alumnos desde la pantalla anterior.</p></div>`;
+    el.innerHTML = `<div class="card empty" style="padding:36px"><div class="empty-icon"><i data-ico="grupo"></i></div><p>No hay alumnos en esta clase.<br>Añade alumnos desde la pantalla anterior.</p></div>`;
     return;
   }
 
@@ -5677,11 +5954,11 @@ function renderResumen() {
     <table style="width:100%;border-collapse:collapse;font-size:14px">
       <thead>
         <tr style="background:var(--bg);border-bottom:2px solid var(--border)">
-          <th onclick="resumenSort('apellidos')" style="padding:12px 10px;text-align:left;cursor:pointer;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Alumno${arrow('apellidos')}</th>
-          <th onclick="resumenSort('rub')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">P${arrow('rub')}</th>
-          <th onclick="resumenSort('obs')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">A${arrow('obs')}</th>
-          <th onclick="resumenSort('esc')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">T${arrow('esc')}</th>
-          <th onclick="resumenSort('glo')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Global${arrow('glo')}</th>
+          <th onclick="resumenSort('apellidos')" style="padding:12px 10px;text-align:left;cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Alumno${arrow('apellidos')}</th>
+          <th onclick="resumenSort('rub')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">P${arrow('rub')}</th>
+          <th onclick="resumenSort('obs')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">A${arrow('obs')}</th>
+          <th onclick="resumenSort('esc')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">T${arrow('esc')}</th>
+          <th onclick="resumenSort('glo')" style="padding:12px 6px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Global${arrow('glo')}</th>
         </tr>
       </thead>
       <tbody>`;
@@ -5707,15 +5984,15 @@ function renderResumen() {
   const media = withGlo.length ? (withGlo.reduce((a,r) => a + r.glo, 0) / withGlo.length) : null;
   html += `<div style="background:var(--card);border-radius:14px;padding:16px;margin-top:12px;display:flex;justify-content:space-around;text-align:center;gap:8px;box-shadow:var(--shadow)">
     <div>
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Alumnos</div>
+      <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Alumnos</div>
       <div style="font-size:22px;font-weight:700;color:var(--navy);margin-top:4px">${data.length}</div>
     </div>
     <div>
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Aprobados</div>
+      <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Aprobados</div>
       <div style="font-size:22px;font-weight:700;color:var(--teal);margin-top:4px">${aprobados}/${withGlo.length}</div>
     </div>
     <div>
-      <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Media</div>
+      <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700">Media</div>
       <div style="font-size:22px;font-weight:700;color:${colorFor(media)};margin-top:4px">${fmt(media)}</div>
     </div>
   </div>`;
@@ -5984,7 +6261,7 @@ function saveSettings() {
   const year     = document.getElementById('settings-year').value.trim();
   const centro   = document.getElementById('settings-centro').value.trim();
   const profesor = document.getElementById('settings-profesor').value.trim();
-  if (!year) { showToast('⚠ Escribe el año académico'); return; }
+  if (!year) { showToast('Escribe el año académico'); return; }
   S.settings = {
     ...S.settings,          // conserva modulosActivos (ya actualizados por toggleModulo)
     year, centro, profesor,
@@ -6122,8 +6399,8 @@ async function persistState() {
     _savePending = true;
     showAviso('guardado', 'error',
       e?.name === 'QuotaExceededError'
-        ? '⚠ Almacenamiento lleno: los últimos cambios NO se han guardado. Borra fotos en ⚙ Ajustes y haz una copia de seguridad.'
-        : '⚠ Los últimos cambios NO se han guardado. No cierres la app y haz una copia de seguridad.',
+        ? 'Almacenamiento lleno: los últimos cambios NO se han guardado. Borra fotos en Ajustes y haz una copia de seguridad.'
+        : 'Los últimos cambios NO se han guardado. No cierres la app y haz una copia de seguridad.',
       { texto: 'Reintentar', fn: persistState }, false);
   }
 }
@@ -6246,23 +6523,23 @@ async function refreshStorageInfo() {
     try {
       const persisted = await navigator.storage.persisted();
       persistLabel = persisted
-        ? '<span style="color:var(--teal);font-weight:600">🔒 Almacenamiento persistente activo</span>'
-        : '<span style="color:var(--amber)">⚠ No persistente — instala la app para máxima seguridad</span>';
+        ? '<span style="color:var(--teal);font-weight:600"><i data-ico="candado"></i> Almacenamiento persistente activo</span>'
+        : '<span style="color:var(--amber)"><i data-ico="alerta"></i> No persistente — instala la app para máxima seguridad</span>';
     } catch(e) {}
   }
 
   el.innerHTML = `
-    <div style="font-weight:600;margin-bottom:6px">📊 Datos guardados en este dispositivo</div>
-    <div>👥 <strong>${nAlumnos}</strong> alumnos · 📋 <strong>${nPracticas}</strong> prácticas evaluadas</div>
-    <div>👁 <strong>${nSesiones}</strong> sesiones de observación · ✏ <strong>${nPruebas}</strong> pruebas escritas</div>
-    <div>📷 <strong>${nFotosAct + nFotosStu}</strong> fotos (${nFotosAct} de prácticas · ${nFotosStu} de alumnos)</div>
-    <div>📐 <strong>${Object.values(S.configActs || {}).flat().filter(d => d.imagen).length}</strong> imágenes de prácticas predefinidas</div>
+    <div style="font-weight:600;margin-bottom:6px"><i data-ico="grafico"></i> Datos guardados en este dispositivo</div>
+    <div><i data-ico="grupo"></i> <strong>${nAlumnos}</strong> alumnos · <i data-ico="lista"></i> <strong>${nPracticas}</strong> prácticas evaluadas</div>
+    <div><i data-ico="ojo"></i> <strong>${nSesiones}</strong> sesiones de observación · <i data-ico="lapiz"></i> <strong>${nPruebas}</strong> pruebas escritas</div>
+    <div><i data-ico="camara"></i> <strong>${nFotosAct + nFotosStu}</strong> fotos (${nFotosAct} de prácticas · ${nFotosStu} de alumnos)</div>
+    <div><i data-ico="plano"></i> <strong>${Object.values(S.configActs || {}).flat().filter(d => d.imagen).length}</strong> imágenes de prácticas predefinidas</div>
     <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
-      💾 <strong>${fmt(usedBytes)}</strong> usados${quotaBytes ? ' de ~'+fmt(quotaBytes)+' disponibles ('+pct+'%)' : ''}
+      <i data-ico="guardar"></i> <strong>${fmt(usedBytes)}</strong> usados${quotaBytes ? ' de ~'+fmt(quotaBytes)+' disponibles ('+pct+'%)' : ''}
     </div>
     ${persistLabel ? '<div style="margin-top:6px">'+persistLabel+'</div>' : ''}
-    <div style="margin-top:6px">💾 Última copia de seguridad: <strong>${S.settings.ultimaCopia ? new Date(S.settings.ultimaCopia).toLocaleDateString('es-ES') : 'nunca'}</strong></div>
-    <div style="margin-top:10px;font-size:11px;color:var(--muted);line-height:1.5">
+    <div style="margin-top:6px"><i data-ico="guardar"></i> Última copia de seguridad: <strong>${S.settings.ultimaCopia ? new Date(S.settings.ultimaCopia).toLocaleDateString('es-ES') : 'nunca'}</strong></div>
+    <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5">
       Todos los datos están solo en este dispositivo. Nada se envía a internet.
     </div>
   `;
@@ -6327,7 +6604,7 @@ function claveCancelar() {
 
 async function exportBackup(withPhotos) {
   if (!window.crypto?.subtle) { alert('Este navegador no permite cifrar la copia. Actualiza Chrome e inténtalo de nuevo.'); return; }
-  const pass = await pedirClave({ titulo: '🔐 Contraseña de la copia', nueva: true,
+  const pass = await pedirClave({ titulo: 'Contraseña de la copia', nueva: true,
     texto: 'La copia se guarda cifrada: sin esta contraseña nadie puede abrirla, ni siquiera tú. Apúntala en un sitio seguro; si la olvidas, la copia no se puede recuperar.' });
   if (!pass) return;
   try {
@@ -6359,7 +6636,7 @@ async function exportBackup(withPhotos) {
       data.actividades = actsCopy;
     }
 
-    showToast('🔐 Cifrando copia…');
+    showToast('Cifrando copia…');
     const cifrado = await cifrarCopia(JSON.stringify(data), pass, data._meta);
     const blob = new Blob([cifrado], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -6398,7 +6675,7 @@ function importBackup(input) {
         const fechaC = data._meta?.exported ? new Date(data._meta.exported).toLocaleString('es-ES') : 'desconocida';
         let texto = `Copia cifrada del ${fechaC}. Escribe la contraseña que pusiste al hacerla.`;
         for (;;) {
-          const pass = await pedirClave({ titulo: '🔐 Abrir copia cifrada', nueva: false, texto });
+          const pass = await pedirClave({ titulo: 'Abrir copia cifrada', nueva: false, texto });
           if (!pass) { input.value = ''; return; }
           try { data = JSON.parse(await descifrarCopia(data, pass)); break; }
           catch (err) { texto = '✗ Contraseña incorrecta. Inténtalo de nuevo.'; }
@@ -6497,8 +6774,8 @@ function comprobarCopia() {
   if (dias !== null && dias < DIAS_COPIA) return;
   showAviso('copia', 'warn',
     dias === null
-      ? '💾 Aún no has hecho ninguna copia de seguridad. Los datos solo están en este dispositivo.'
-      : `💾 Hace ${dias} días de tu última copia de seguridad.`,
+      ? 'Aún no has hecho ninguna copia de seguridad. Los datos solo están en este dispositivo.'
+      : `Hace ${dias} días de tu última copia de seguridad.`,
     { texto: 'Hacer copia', fn: () => exportBackup(true) });
   // Al cerrarlo con ✕ no vuelve a salir hasta mañana
   document.querySelector('#aviso-copia .aviso-close').addEventListener('click', () => {
@@ -6560,11 +6837,11 @@ function openInfo() {
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     installPrompt.innerHTML = isIOS
       ? `<div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:12px;font-size:13px;line-height:1.5">
-          📲 <strong>Para instalar en iPhone:</strong><br>
+          <i data-ico="movil"></i> <strong>Para instalar en iPhone:</strong><br>
           Pulsa el botón Compartir (⎋) abajo y selecciona <strong>"Añadir a pantalla de inicio"</strong>.
         </div>`
       : `<div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:12px;font-size:13px;line-height:1.5">
-          📲 <strong>Para instalar:</strong><br>
+          <i data-ico="movil"></i> <strong>Para instalar:</strong><br>
           Abre el menú del navegador y busca <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.
         </div>`;
     installPrompt.style.display = 'block';
@@ -6593,7 +6870,7 @@ if ('serviceWorker' in navigator) {
   // Si ya había una versión instalada controlando la página, un cambio de controlador
   // significa que se ha descargado una versión nueva (sw.js con otro CACHE_NAME)
   const habiaVersion = !!navigator.serviceWorker.controller;
-  const avisarVersionNueva = () => showAviso('version', 'info', '🔄 Hay una versión nueva de NEXUS.',
+  const avisarVersionNueva = () => showAviso('version', 'info', 'Hay una versión nueva de NEXUS.',
     { texto: 'Actualizar', fn: async () => { await persistState(); location.reload(); } });
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion) avisarVersionNueva(); });
   // Comprobación que no depende del momento: si el móvil ya tiene descargada una versión más nueva
