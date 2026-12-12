@@ -160,6 +160,12 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .alu-partes .sep{margin:0 5px;opacity:.6}
 .alu-partes .mal,.alu-partes .mal b{color:#C62828}
 .alu-partes .pend,.alu-partes .pend b{color:#9E9E9E}
+/* Prácticas entregadas: texto y barra de progreso bajo P · A · T */
+.alu-entregas{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px}
+.alu-chip{font-size:11.5px;line-height:1;padding:4px 7px;border-radius:8px;background:#F1F1F5;color:var(--muted);white-space:nowrap}
+.alu-chip.ok{background:#E8F5E9;color:#2E7D32}
+.alu-chip.pend{background:#FFF8E1;color:#B26A00}
+.alu-chip.mal{background:#FFEBEE;color:#C62828;font-weight:700}
 /* Tendencia respecto a la última evaluación cerrada */
 .alu-tendencia{margin-left:9px;font-size:12px;font-weight:700;color:var(--muted)}
 .alu-tendencia.sube{color:#2E7D32}
@@ -168,7 +174,8 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .alu-nota small{font-size:10px;font-weight:700;margin-top:3px;white-space:nowrap}
 .alu-nota.ok{background:#E8F5E9;color:#2E7D32}
 .alu-nota.mal{background:#FFEBEE;color:#C62828}
-.alu-nota.prov{background:#FFF8E1;color:#B26A00}
+.alu-nota.prov{background:#FFF8E1;color:#B26A00;border:2px dashed #E65100;position:relative}
+.alu-nota-aviso{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;background:#E65100;color:#fff;font-style:normal;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1}
 .alu-nota.pend{background:#F5F5F5;color:#9E9E9E}
 /* Barra de la evaluación en curso, encima de la lista de alumnos */
 .eval-barra{padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
@@ -245,6 +252,7 @@ input,textarea,select,button{font-family:'Outfit',sans-serif;font-size:var(--fs-
 .act-card.abierta .act-head{background:var(--teal-lt);border-bottom:1px solid var(--border)}
 .act-thumb{position:relative;width:56px;height:56px;border-radius:12px;background:var(--bg);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--border)}
 .act-thumb img{width:100%;height:100%;object-fit:cover}
+.act-thumb.con-foto{border:2px solid var(--teal)}
 .act-thumb i{position:absolute;right:2px;bottom:2px;font-style:normal;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:5px;padding:0 4px;line-height:16px}
 .act-head-info{flex:1;min-width:0}
 .act-nombre{font-size:var(--fs-md);font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
@@ -802,7 +810,7 @@ try {
       <div class="photo-upload" id="photo-drop-act" onclick="document.getElementById('photo-file-act').click()">
         <span style="font-size:26px">📸</span>
         <span id="photo-act-label">Toca para añadir foto</span>
-        <input type="file" id="photo-file-act" accept="image/*" style="display:none" onchange="handlePhotoAct(this)" />
+        <input type="file" id="photo-file-act" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoAct(this)" />
       </div>
     </div>
 
@@ -2438,6 +2446,24 @@ function pesosRA(modId, ras) {
   return Object.fromEntries(ras.map(ra => [ra, typeof guardados[ra] === 'number' ? guardados[ra] : igual]));
 }
 
+// Lo que lleva hecho un alumno en un módulo: prácticas con nota (de las del módulo más sus extra),
+// exámenes con nota y observaciones del trimestre en curso (desde la última evaluación cerrada)
+function pendientesAlumno(key, modId = modDeKey(key)) {
+  const acts = S.actividades[key] || [];
+  const nombresDef = (S.configActs[modId] || []).map(d => d.nombre);
+  const pruebas = getPruebas(key);
+  const clave = `${S.claseId}_${modId}`;
+  const evaluacion = evaluacionEnCurso(clave);
+  const desde = cierresDe(clave).slice(-1)[0]?.fecha || '';
+  return {
+    practicas: { total: nombresDef.length + acts.filter(x => !nombresDef.includes(x.nombre)).length,
+                 hechas: acts.filter(x => actScore(x, modId) !== null).length },
+    examenes: { total: pruebas.length, hechos: pruebas.filter(p => esNota(p.nota)).length },
+    obs: { evaluacion, n: Object.keys(S.observaciones).filter(k => k.startsWith(key + '_')
+      && Object.keys(S.observaciones[k] || {}).length && k.slice(key.length + 1) > desde).length },
+  };
+}
+
 function evalModulo(key) {
   const modId = modDeKey(key);
   const m = indsModulo(modId);
@@ -2505,6 +2531,15 @@ function evalModulo(key) {
   const faltan = [['p','prácticas'], ['a','actitud'], ['t','teoría']]
     .filter(([t]) => partes[t] && bloques[t] === null).map(([, nombre]) => nombre)
     .concat(obligPendientes);
+  // Tampoco aprueba mientras le falten prácticas o exámenes por hacer, o la observación del trimestre.
+  // Si ya falta la parte entera (p. ej. "prácticas"), no se repite el recuento.
+  const pend = pendientesAlumno(key, modId);
+  if (pend.practicas.total > pend.practicas.hechas && !faltan.includes('prácticas'))
+    faltan.push(`${pend.practicas.total - pend.practicas.hechas} práctica${pend.practicas.total - pend.practicas.hechas > 1 ? 's' : ''}`);
+  const exPend = todasPruebas.filter(p => !p.obligatoria && !esNota(p.nota)).length; // las obligatorias ya van por su nombre
+  if (exPend && !faltan.includes('teoría')) faltan.push(`${exPend} examen${exPend > 1 ? 'es' : ''}`);
+  if (partes.a && pend.obs.evaluacion && !pend.obs.n && !faltan.includes('actitud'))
+    faltan.push(`observación de la ${pend.obs.evaluacion.toLowerCase()}`);
 
   const grupos = {};
   criterios.forEach(c => (grupos[raDe(c)] = grupos[raDe(c)] || []).push(c));
@@ -2659,6 +2694,10 @@ function retroceder() {
 const getClase  = ()=>CLASES.find(c=>c.id===S.claseId);
 const getModulo = ()=>Object.values(MODULOS).flat().find(m=>m.id===S.moduloId);
 const getAlumno = ()=>(S.alumnos[S.claseId]||[]).find(a=>a.id===S.alumnoId);
+// Alumnos de la clase actual por orden alfabético de apellidos (y nombre si coinciden). Es una copia: no cambia lo guardado.
+const alumnosClase = (claseId = S.claseId) => [...(S.alumnos[claseId] || [])].sort((x, y) =>
+  (x.apellidos || '').localeCompare(y.apellidos || '', 'es', { sensitivity: 'base' })
+  || (x.nombre || '').localeCompare(y.nombre || '', 'es', { sensitivity: 'base' }));
 
 // ═══════════ CLASES ═══════════
 // Módulos que el profesor imparte en una clase (los marcados en ⚙ Ajustes)
@@ -3059,7 +3098,7 @@ function renderExamenesConfig() {
     return;
   }
   const exs = examenesModulo(modId);
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   document.getElementById('config-ex-label').textContent = `Exámenes · ${exs.length}`;
   // Mismas tarjetas que las prácticas: número (o candado si es obligatorio), nombre y resumen
   el.innerHTML = `<div class="card tipo-t">${exs.length ? exs.map((ex, i) => {
@@ -3250,19 +3289,33 @@ function filaAlumnoHTML(a) {
   const photo=S.stuPhotos[a.id];
   const est=estadoNota(ev);
   const motivo=motivoCorto(ev);
-  const falta = ev.faltan.map(f => ({ 'prácticas':'P', 'actitud':'A', 'teoría':'T' })[f] || f).join('·');
+  // Bajo la nota cabe poco: las partes que faltan (P·A·T) o, si solo faltan tareas, "pendiente". El detalle va en las etiquetas.
+  const letras = ev.faltan.map(f => ({ 'prácticas':'P', 'actitud':'A', 'teoría':'T' })[f]).filter(Boolean).join('·');
+  const falta = letras ? `falta ${letras}` : 'pendiente';
   const tituloNota = ev.nota === null ? 'Sin notas todavía'
     : ev.motivos.length ? `No supera: ${ev.motivos.join(', ')}`
-    : ev.provisional ? `Falta evaluar: ${ev.faltan.join(', ')}` : 'Aprueba (nota en curso)';
+    : ev.provisional ? `No aprobado todavía: falta evaluar ${ev.faltan.join(', ')}` : 'Aprueba (nota en curso)';
   // Tendencia respecto a la última evaluación cerrada: ↑ sube, ↓ baja, = igual
   const cierre = ultimoCierreAlumno(a.id);
   const tendencia = !cierre || cierre.nota === null || ev.nota === null ? ''
     : ev.nota > cierre.nota ? 'sube' : ev.nota < cierre.nota ? 'baja' : 'igual';
   const partes = ['p','a','t'].filter(t => ev.partes[t]).map(t => {
     const v = ev.bloques[t];
-    const cls = v === null ? 'pend' : v >= 5 ? '' : 'mal';
-    return `<span class="parte ${cls}" title="${({p:'Prácticas',a:'Actitud',t:'Teoría'})[t]}: ${v === null ? 'sin evaluar' : v.toFixed(1)}">${t.toUpperCase()} <b>${fmtParte(v)}</b></span>`;
+    // Si el alumno ya tiene nota pero le falta esta parte, se marca en rojo: sin ella no aprueba
+    const falta = v === null && ev.nota !== null;
+    const cls = falta ? 'mal' : v === null ? 'pend' : v >= 5 ? '' : 'mal';
+    return `<span class="parte ${cls}" title="${({p:'Prácticas',a:'Actitud',t:'Teoría'})[t]}: ${v === null ? 'sin evaluar' : v.toFixed(1)}">${t.toUpperCase()} <b>${falta ? 'falta' : fmtParte(v)}</b></span>`;
   }).join('<span class="sep">·</span>');
+  // Lo que lleva hecho: prácticas, exámenes y observaciones del trimestre (verde completo · ámbar faltan · rojo sin observación)
+  const { practicas: pr, examenes: ex, obs } = pendientesAlumno(key, S.moduloId);
+  const chip = (cls, texto, titulo) => `<span class="alu-chip ${cls}" title="${titulo}">${texto}</span>`;
+  const chips = [
+    pr.total ? chip(pr.hechas === pr.total ? 'ok' : 'pend', `📋 ${pr.hechas}/${pr.total} prácticas`, `Prácticas evaluadas: ${pr.hechas} de ${pr.total}`) : '',
+    ex.total ? chip(ex.hechos === ex.total ? 'ok' : 'pend', `✏ ${ex.hechos}/${ex.total} exámenes`, `Exámenes hechos: ${ex.hechos} de ${ex.total}`) : '',
+    ev.partes.a && obs.evaluacion ? chip(obs.n ? 'ok' : 'mal', `👁 ${obs.n} obs. ${abreviaEval(obs.evaluacion)}`,
+      obs.n ? `Observaciones en la ${obs.evaluacion.toLowerCase()}: ${obs.n}` : `Sin observaciones en la ${obs.evaluacion.toLowerCase()}: hace falta al menos una`) : '',
+  ].filter(Boolean).join('');
+  const entregas = chips ? `<div class="alu-entregas">${chips}</div>` : '';
   return `
   <div class="alu-fila" onclick="selectAlumno('${a.id}')">
     <div class="alu-avatar">
@@ -3271,8 +3324,9 @@ function filaAlumnoHTML(a) {
     <div class="alu-cuerpo">
       <h3>${escHTML(a.nombre)} ${escHTML(a.apellidos)}</h3>
       <div class="alu-partes">${partes}${cierre ? `<span class="alu-tendencia ${tendencia}" title="Nota cerrada en la ${cierre.nombre.toLowerCase()} (${fechaCorta(cierre.fecha)})">${({ sube:'↑', baja:'↓', igual:'=' })[tendencia] || ''} ${abreviaEval(cierre.nombre)}: ${cierre.nota ?? '—'}</span>` : ''}</div>
+      ${entregas}
     </div>
-    <div class="alu-nota ${est}" title="${tituloNota}">${ev.nota === null ? '—' : ev.nota}${motivo ? `<small>${motivo}</small>` : est === 'prov' ? `<small>falta ${falta}</small>` : ''}</div>
+    <div class="alu-nota ${est}" title="${tituloNota}">${ev.nota === null ? '—' : ev.nota}${motivo ? `<small>${motivo}</small>` : est === 'prov' ? `<small>${falta}</small><i class="alu-nota-aviso">⚠</i>` : ''}</div>
   </div>`;
 }
 
@@ -3296,7 +3350,7 @@ function ultimoCierreAlumno(aluId, clave = claveCierre()) {
 
 function cerrarEvaluacion() {
   const nombre = evaluacionEnCurso();
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   if (!nombre || !alus.length) return;
   if (!confirm(`¿Cerrar la ${nombre.toLowerCase()} de ${getModulo().nombre}?\n\n` +
       `Se guardará la nota que tienen ahora los ${alus.length} alumnos y ya no cambiará, ` +
@@ -3349,7 +3403,7 @@ function renderAlumnos() {
   // Guard: only run when the alumnos screen is actually visible
   const aluLabel = document.getElementById('alumnos-label');
   if (!aluLabel) return;
-  const alus=S.alumnos[S.claseId]||[];
+  const alus = alumnosClase();
   const defs=S.configActs[S.moduloId]||[];
   aluLabel.textContent=`Alumnos · ${alus.length}`;
   renderEvalBarra(alus);
@@ -3378,7 +3432,7 @@ function renderAlumnos() {
     document.getElementById('alumnosList').innerHTML += `
     <div class="alu-legend">
       <span><span class="legend-dot" style="background:#2E7D32"></span>Aprobado</span>
-      <span><span class="legend-dot" style="background:#B26A00"></span>Falta una parte</span>
+      <span><span class="legend-dot" style="background:#B26A00"></span>Pendiente: le falta algo (no aprueba)</span>
       <span><span class="legend-dot" style="background:#C62828"></span>Suspenso</span>
       <span><span class="legend-dot" style="background:#BDBDBD"></span>Sin notas</span>
     </div>`;
@@ -3420,7 +3474,7 @@ function updateHeader() {
   const resumenMotivos = [...(rasMal.length > 2 ? [`${rasMal.length} RA`] : rasMal), ...partesMal].join(', ');
   const estado = g === null ? 'Sin evaluar todavía'
     : ev.motivos.length ? `⚠ No supera: ${resumenMotivos}`
-    : ev.provisional ? `Faltan: ${ev.faltan.join(', ')}`
+    : ev.provisional ? `⚠ No aprobado todavía · falta evaluar: ${ev.faltan.join(', ')}`
     : '✓ Todas las partes evaluadas';
   const pill = (letra, v) => `<span class="score-pill"><span class="label">${letra}</span><span class="val" style="color:${scoreColor(v)}">${scoreLabel(v)}</span></span>`;
   // Detalle por RA: su nota y de dónde sale, agrupando sus criterios por los instrumentos que los han evaluado.
@@ -3529,13 +3583,15 @@ function actCardHTML(act, ai) {
   const scored = filas.filter(f => notaFila(f.id) !== null).length;
   const pct = totalCrits ? Math.round(scored / totalCrits * 100) : 0;
   const ajustados = filas.filter(f => tieneAjuste(act, f.id)).length;
-  // Miniatura: el plano de la práctica o, si no tiene, la foto de la pieza del alumno
+  // Miniatura: la foto de la pieza del alumno (marcada con 📷) o, si aún no se ha fotografiado, el plano.
+  // Así se ve de un vistazo a quién falta fotografiar. El plano sigue en «Ver la práctica» dentro de la tarjeta.
   const plano = imagenPractica(act.nombre);
-  const miniatura = plano || act.photo;
+  const miniatura = act.photo || plano;
   return `<div class="act-card ${isOpen?'abierta':''}">
     ${cabeceraPractica({
       onclick: `toggleAct(${ai})`,
-      miniatura, verPlano: plano ? `verImagenDeAct(${ai})` : '',
+      miniatura, verPlano: !act.photo && plano ? `verImagenDeAct(${ai})` : '',
+      conFoto: !!act.photo,
       nombre: act.nombre,
       meta: `${fmtFecha(act.fecha)} · ${scored}/${totalCrits} ${porInd ? 'indicadores' : 'criterios'}`,
       derecha: `<span class="act-nota" style="color:${scoreColor(s)};background:${s!==null?scoreColor(s)+'1A':'var(--bg)'}">${s!==null?s:'—'}</span>`,
@@ -3546,7 +3602,7 @@ function actCardHTML(act, ai) {
         ${act.photo
           ?`<img src="${act.photo}" alt="pieza"><div class="act-photo-overlay" style="display:flex;align-items:center;justify-content:center">📷 Cambiar foto</div>`
           :`<div class="act-photo-placeholder" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px"><span style="font-size:36px">📸</span><span>Añadir foto de la pieza</span></div>`}
-        <input type="file" id="paf-${ai}" accept="image/*" style="display:none" onchange="handleActPhotoExist(this,${ai})" />
+        <input type="file" id="paf-${ai}" accept="image/*" capture="environment" style="display:none" onchange="handleActPhotoExist(this,${ai})" />
       </div>
       <div class="rapida-box">
         <div class="rapida-title">Nota de la práctica</div>
@@ -3580,11 +3636,11 @@ function actCardHTML(act, ai) {
 
 // Cabecera común de las tarjetas de práctica (evaluada o pendiente):
 // miniatura (plano o foto) · nombre en 2 líneas como mucho · fecha/estado · nota o botón a la derecha
-function cabeceraPractica({ onclick, miniatura, verPlano, nombre, meta, metaClase = '', derecha }) {
+function cabeceraPractica({ onclick, miniatura, verPlano, conFoto = false, nombre, meta, metaClase = '', derecha }) {
   return `<div class="act-head" onclick="${onclick}">
-    <div class="act-thumb" ${verPlano ? `onclick="event.stopPropagation();${verPlano}" title="Ver la práctica"` : ''}>
+    <div class="act-thumb ${conFoto ? 'con-foto' : ''}" ${verPlano ? `onclick="event.stopPropagation();${verPlano}" title="Ver la práctica"` : conFoto ? 'title="Foto de la pieza del alumno"' : ''}>
       ${miniatura ? `<img src="${miniatura}" alt="" />` : '<span>📋</span>'}
-      ${verPlano ? '<i>⤢</i>' : ''}
+      ${conFoto ? '<i>📷</i>' : verPlano ? '<i>⤢</i>' : ''}
     </div>
     <div class="act-head-info">
       <div class="act-nombre">${escHTML(nombre)}</div>
@@ -4169,7 +4225,7 @@ function guardarObsAlumno(sk) {
 // Evaluar a toda la clase: práctica, observación o examen. Resume, avisa de lo que falta y vuelve a la lista.
 function cpGuardar(tipo) {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   let mensaje;
   if (tipo === 'practica') {
     const con = alus.filter(a => { const act = cpPractica(a.id); return act && actScore(act) !== null; }).length;
@@ -4226,7 +4282,7 @@ function cpObsSet(aluId, val, pintar = true) {
 }
 function cpObsTodos(val) {
   const fila = filasObservacion()[S._cpObsIdx || 0];
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   const distintos = alus.filter(a => { const v = S.observaciones[`${a.id}_${S.moduloId}_${S._cpObsFecha}`]?.[fila.id]; return v && v !== val; }).length;
   if (distintos && !confirm(`${distintos} alumno(s) ya tienen otra respuesta en este indicador.\n\n¿Poner «${val}» a toda la clase?`)) return;
   alus.forEach(a => cpObsSet(a.id, val, false));
@@ -4368,7 +4424,7 @@ function cpxNota(exId, aluId, input) {
   const ex = cpExamen(), v = ex?.notas[aluId];
   input.value = esNota(v) ? v : '';
   input.style.color = esNota(v) ? scoreColor(v) : 'inherit';
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   const cuenta = document.getElementById('cpx-cuenta');
   if (cuenta) cuenta.textContent = `Notas · ${alus.filter(a => esNota(ex.notas[a.id])).length} de ${alus.length}`;
 }
@@ -5170,7 +5226,7 @@ function renderClasePractica() {
   const el = document.getElementById('cp-content');
   if (!el) return;
   const defs = S.configActs[S.moduloId] || [];
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   const def = cpDef();
 
   if (!alus.length) {
@@ -5267,7 +5323,7 @@ function cpSet(aluId, val, pintar = true) {
   if (pintar) { haptic(8); renderClasePractica(); }
 }
 function cpTodos(val) {
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   const distintos = alus.filter(a => { const r = cpPractica(a.id)?.rapida; return esNota(r) && r !== val; }).length;
   if (distintos && !confirm(`${distintos} alumno(s) ya tienen otra nota en esta práctica.\n\n¿Poner un ${val} a toda la clase?`)) return;
   alus.forEach(a => cpSet(a.id, val, false));
@@ -5293,7 +5349,7 @@ function openResumen() {
 }
 
 function computeResumenData() {
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   const mid = S.moduloId;
   return alus.map(a => {
     const key = `${a.id}_${mid}`;
@@ -5360,7 +5416,7 @@ function renderResumen() {
   </div>`;
 
   // Vista móvil: las mismas filas que la lista de alumnos (nota, motivo, partes y tendencia), en el orden elegido
-  const alus = S.alumnos[S.claseId] || [];
+  const alus = alumnosClase();
   html += `<div class="resumen-mobile"><div class="alu-lista">${data.map(r => filaAlumnoHTML(alus.find(a => a.id === r.id))).join('')}</div></div>`;
 
   // Vista desktop: tabla tradicional
