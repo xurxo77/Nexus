@@ -1350,7 +1350,7 @@ try {
 <script>
 // Versión de la app: se muestra en ⓘ Información técnica y se guarda en las copias de seguridad.
 // Al publicar una versión nueva, cámbiala aquí y en CACHE_NAME de sw.js (mismo número).
-const APP_VERSION = 'v102';
+const APP_VERSION = 'v103';
 
 // ═══════════ DATA ═══════════
 const CLASES = [
@@ -6593,19 +6593,32 @@ if ('serviceWorker' in navigator) {
   // Si ya había una versión instalada controlando la página, un cambio de controlador
   // significa que se ha descargado una versión nueva (sw.js con otro CACHE_NAME)
   const habiaVersion = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!habiaVersion) return;
-    showAviso('version', 'info', '🔄 Hay una versión nueva de NEXUS.',
-      { texto: 'Actualizar', fn: async () => { await persistState(); location.reload(); } });
-  });
+  const avisarVersionNueva = () => showAviso('version', 'info', '🔄 Hay una versión nueva de NEXUS.',
+    { texto: 'Actualizar', fn: async () => { await persistState(); location.reload(); } });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion) avisarVersionNueva(); });
+  // Comprobación que no depende del momento: si el móvil ya tiene descargada una versión más nueva
+  // que la de esta pantalla (caché "nexus-vN" con N mayor que APP_VERSION), se avisa siempre
+  window.comprobarVersionNueva = async () => {
+    try {
+      const mia = parseInt(APP_VERSION.replace(/\D/g, ''), 10);
+      const nuevas = (await caches.keys()).map(k => /^nexus-v(\d+)$/.exec(k)).filter(Boolean).map(m => +m[1]);
+      if (nuevas.some(n => n > mia)) avisarVersionNueva();
+    } catch (e) {}
+  };
   window.addEventListener('load', () => {
     // updateViaCache:'none' → el móvil pide siempre sw.js a la red, nunca a su caché HTTP
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
       // Buscar versión nueva nada más abrir, a los 30 s (por si la red tardaba) y cada vez que la app vuelve a verse
-      reg.update().catch(() => {});
-      setTimeout(() => reg.update().catch(() => {}), 30000);
+      const buscar = () => reg.update().catch(() => {}).then(comprobarVersionNueva);
+      buscar();
+      setTimeout(buscar, 30000);
+      // Cuando una versión nueva termina de instalarse, se mira enseguida
+      reg.addEventListener('updatefound', () => {
+        const w = reg.installing;
+        w?.addEventListener('statechange', () => { if (w.state === 'activated') comprobarVersionNueva(); });
+      });
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        if (document.visibilityState === 'visible') buscar();
       });
     }).catch(err => {
       console.log('Service Worker no registrado (solo funciona en HTTPS):', err.message);
